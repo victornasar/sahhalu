@@ -114,7 +114,7 @@ public struct DuaItem: Codable, Identifiable, Equatable, Sendable {
 /// built-in duas file (sahhalu-duas.json) and must be checked with a trusted person before shipping.
 public enum StarterDuas {
     /// Bump when starters are added. Saved notebooks receive only the starters introduced after their version.
-    public static let currentVersion = 4
+    public static let currentVersion = 5
 
     /// Every starter, in display order.
     public static func initial(createdAt: Date = Date(timeIntervalSince1970: 0)) -> [DuaItem] {
@@ -127,7 +127,7 @@ public enum StarterDuas {
         if version < 1 { items += releaseOne(createdAt: createdAt) }
         if version < 2 { items += releaseTwo(createdAt: createdAt) }
         if version < 3 { items += releaseThree(createdAt: createdAt) }
-        if version < 4 { items += releaseFour(createdAt: createdAt) }
+        if version < 5 { items += releaseFour(createdAt: createdAt) }
         return items
     }
 

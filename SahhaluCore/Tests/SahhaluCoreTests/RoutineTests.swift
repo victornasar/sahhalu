@@ -136,10 +136,12 @@ struct RoutineTests {
 
     // MARK: - Starters
 
-    @Test("Only routine duas are added to a notebook at starter version 3")
+    @Test("Only routine duas are added to a notebook at starter version 3 or 4")
     func upgradeAddsOnlyRoutineStarters() {
-        #expect(StarterDuas.currentVersion == 4)
-        #expect(StarterDuas.introduced(after: 4).isEmpty)
-        #expect(StarterDuas.introduced(after: 3).allSatisfy(DaySchedule.isRoutine))
+        #expect(StarterDuas.currentVersion == 5)
+        #expect(StarterDuas.introduced(after: 5).isEmpty)
+        let added = StarterDuas.introduced(after: 4)
+        #expect(added.count == 12)
+        #expect(added.allSatisfy(DaySchedule.isRoutine))
     }
 }

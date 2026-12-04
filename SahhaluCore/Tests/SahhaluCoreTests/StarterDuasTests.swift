@@ -14,12 +14,16 @@ struct StarterDuasTests {
     @Test("Every starter is marked, cited, and has a unique id")
     func startersAreWellFormed() {
         let starters = StarterDuas.initial()
-        #expect(starters.count == 42)
+        #expect(starters.count == 54)
         #expect(Set(starters.map(\.id)).count == starters.count)
         for dua in starters {
             #expect(dua.isStarter, "\(dua.title) must be marked as a starter")
             #expect(!dua.source.isEmpty, "\(dua.title) must cite a source")
-            #expect(!dua.arabic.isEmpty && !dua.text.isEmpty, "\(dua.title) needs Arabic and a translation")
+            if dua.grade == "Personal" {
+                #expect(!dua.text.isEmpty, "\(dua.title) needs text")
+            } else {
+                #expect(!dua.arabic.isEmpty && !dua.text.isEmpty, "\(dua.title) needs Arabic and a translation")
+            }
         }
     }
 

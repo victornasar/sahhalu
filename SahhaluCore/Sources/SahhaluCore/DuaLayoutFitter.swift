@@ -64,11 +64,19 @@ public enum DuaLayoutFitter {
         let lines = displayLines(storedLines, verseNumbers: verseNumbers)
 
         guard availableWidth > 40, availableHeight > 40, !lines.isEmpty else {
+            let fallbackParts: [DuaLayoutPart]
+            if !lines.isEmpty {
+                fallbackParts = [DuaLayoutPart(arabic: lines.joined(separator: "\n"), translation: trimmedTranslation)]
+            } else if !trimmedTranslation.isEmpty {
+                fallbackParts = [DuaLayoutPart(arabic: "", translation: trimmedTranslation)]
+            } else {
+                fallbackParts = []
+            }
             return DuaLayoutFit(
                 mode: .lines,
                 arabicFontSize: linesSizes[0],
                 hidesTranslationByDefault: false,
-                parts: lines.isEmpty ? [] : [DuaLayoutPart(arabic: lines.joined(separator: "\n"), translation: trimmedTranslation)]
+                parts: fallbackParts
             )
         }
 

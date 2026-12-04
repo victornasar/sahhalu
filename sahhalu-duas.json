@@ -142,7 +142,13 @@
       "id": "al-falaq",
       "title": "Al-Falaq",
       "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
-      "verseNumbers": [1, 2, 3, 4, 5],
+      "verseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "translation": "Say: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of darkness when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies.",
       "source": "Sūrat al-Falaq 113; recited morning and evening per Sunan Abī Dāwūd 5082",
       "displaySource": "Abū Dāwūd 5082 · Ḥasan ṣaḥīḥ",
@@ -157,7 +163,14 @@
       "id": "an-nas",
       "title": "An-Nās",
       "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَٰهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَالنَّاسِ",
-      "verseNumbers": [1, 2, 3, 4, 5, 6],
+      "verseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "translation": "Say: I seek refuge in the Lord of people, the King of people, the God of people, from the evil of the retreating whisperer, who whispers in the hearts of people, from among jinn and people.",
       "source": "Sūrat al-Nās 114; recited morning and evening per Sunan Abī Dāwūd 5082",
       "displaySource": "Abū Dāwūd 5082 · Ḥasan ṣaḥīḥ",
@@ -206,7 +219,17 @@
       "id": "ayat-al-kursi",
       "title": "Āyat al-Kursī",
       "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ\nلَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ\nلَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ\nمَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ\nيَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ\nوَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ\nوَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ\nوَلَا يَئُودُهُ حِفْظُهُمَا\nوَهُوَ الْعَلِيُّ الْعَظِيمُ",
-      "verseNumbers": [255, 255, 255, 255, 255, 255, 255, 255, 255],
+      "verseNumbers": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
       "translation": "Allah: there is no god but Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and the earth. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they encompass nothing of His knowledge except what He wills. His Throne extends over the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Most Great.",
       "source": "al-Baqarah 2:255; recited at bedtime per Ṣaḥīḥ al-Bukhārī 2311",
       "displaySource": "al-Bukhārī 2311 · Ṣaḥīḥ",
@@ -219,7 +242,17 @@
       "id": "end-of-baqarah",
       "title": "The last two verses of al-Baqarah",
       "arabic": "آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ\nكُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ\nوَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ\nلَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ\nرَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا\nرَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا\nرَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ\nوَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا\nأَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
-      "verseNumbers": [285, 285, 285, 286, 286, 286, 286, 286, 286],
+      "verseNumbers": [
+        285,
+        285,
+        285,
+        286,
+        286,
+        286,
+        286,
+        286,
+        286
+      ],
       "translation": "The Messenger believes in what was sent down to him from his Lord, and so do the believers. Each believes in Allah, His angels, His books and His messengers: 'We make no distinction between any of His messengers.' And they say, 'We hear and we obey. Your forgiveness, our Lord; to You is the return.' Allah does not burden a soul beyond what it can bear. It gains what good it has earned and bears what evil it has earned. Our Lord, do not hold us accountable if we forget or err. Our Lord, do not lay on us a burden like the one You laid on those before us. Our Lord, do not burden us with what we cannot bear. Pardon us, forgive us and have mercy on us. You are our Protector, so grant us victory over the disbelieving people.",
       "source": "al-Baqarah 2:285–286; recited at night per Ṣaḥīḥ al-Bukhārī 5009",
       "displaySource": "al-Bukhārī 5009 · Ṣaḥīḥ",
@@ -429,6 +462,193 @@
       "virtueKind": "reward",
       "virtue": "When you pray for another in their absence, an angel says: 'Āmīn, and for you the same.'",
       "grade": "Ṣaḥīḥ (Muslim)"
+    },
+    {
+      "id": "routine-praise",
+      "title": "Begin with praise of Allah",
+      "arabic": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "translation": "All praise belongs to Allah, Lord of all the worlds.",
+      "source": "Qurʾān 1:2",
+      "displaySource": "Qurʾān 1:2",
+      "verseNumbers": [
+        2
+      ],
+      "type": "General",
+      "virtueKind": "sunnah",
+      "virtue": "Begin your dua with praise of Allah.",
+      "grade": "Qurʾān",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-salat-open",
+      "title": "Ṣalāt Ibrāhīmiyyah",
+      "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ،\nكَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ،\nاللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ،\nكَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      "translation": "O Allah, send blessings upon Muhammad and the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim. You are Praiseworthy and Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy and Glorious.",
+      "source": "Ṣaḥīḥ al-Bukhārī 3370; Ṣaḥīḥ Muslim 406",
+      "displaySource": "al-Bukhārī 3370; Muslim 406 · Ṣaḥīḥ",
+      "type": "General",
+      "virtueKind": "sunnah",
+      "virtue": "Sending ṣalāh upon the Prophet ﷺ before asking.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī, Muslim)",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-all-sins",
+      "title": "Forgiveness of every sin",
+      "arabic": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ،\nوَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ",
+      "translation": "O Allah, forgive all my sins: the small and the great, the first and the last, the apparent and the hidden.",
+      "source": "Ṣaḥīḥ Muslim 483",
+      "displaySource": "Muslim 483 · Ṣaḥīḥ",
+      "type": "Repentance",
+      "virtueKind": "sunnah",
+      "virtue": "Comprehensive istighfār taught by the Prophet ﷺ.",
+      "grade": "Ṣaḥīḥ (Muslim)",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-sayyid",
+      "title": "Sayyid al-Istighfār",
+      "arabic": "اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ،\nوَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ،\nأَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ،\nأَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي،\nفَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "translation": "O Allah, You are my Lord. There is no deity worthy of worship except You. You created me and I am Your servant. I uphold Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me and confess my sins. So forgive me, for none forgives sins except You.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6306",
+      "displaySource": "al-Bukhārī 6306 · Ṣaḥīḥ",
+      "type": "Repentance",
+      "virtueKind": "reward",
+      "virtue": "The master supplication for forgiveness.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-musa-good",
+      "title": "Ask Allah for whatever good He sends",
+      "arabic": "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+      "translation": "My Lord, indeed I am in need of whatever good You send down to me.",
+      "source": "Qurʾān 28:24",
+      "displaySource": "Qurʾān 28:24",
+      "verseNumbers": [
+        24
+      ],
+      "type": "Ease & relief",
+      "virtueKind": "sunnah",
+      "virtue": "The supplication of Prophet Mūsā when he was in need.",
+      "grade": "Qurʾān",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-both-worlds",
+      "title": "Good in both worlds",
+      "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+      "translation": "Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+      "source": "Qurʾān 2:201",
+      "displaySource": "Qurʾān 2:201",
+      "verseNumbers": [
+        201
+      ],
+      "type": "General",
+      "virtueKind": "sunnah",
+      "virtue": "Comprehensive Qur'anic supplication for this life and the Hereafter.",
+      "grade": "Qurʾān",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-huda-ghina",
+      "title": "Guidance, piety, chastity, and self-sufficiency",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+      "translation": "O Allah, I ask You for guidance, piety, chastity, and self-sufficiency.",
+      "source": "Ṣaḥīḥ Muslim 2721",
+      "displaySource": "Muslim 2721 · Ṣaḥīḥ",
+      "type": "General",
+      "note": "Al-ghinā conveys being free of need and self-sufficient.",
+      "virtueKind": "sunnah",
+      "virtue": "Asking for guidance, piety, chastity, and self-sufficiency.",
+      "grade": "Ṣaḥīḥ (Muslim)",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-knowledge",
+      "title": "Increase me in knowledge",
+      "arabic": "رَبِّ زِدْنِي عِلْمًا",
+      "translation": "My Lord, increase me in knowledge.",
+      "source": "Qurʾān 20:114",
+      "displaySource": "Qurʾān 20:114",
+      "verseNumbers": [
+        114
+      ],
+      "type": "General",
+      "virtueKind": "sunnah",
+      "virtue": "Asking Allah for beneficial knowledge.",
+      "grade": "Qurʾān",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-zalamna",
+      "title": "Forgiveness and mercy",
+      "arabic": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+      "translation": "Our Lord, we have wronged ourselves. If You do not forgive us and have mercy upon us, we will surely be among the losers.",
+      "source": "Qurʾān 7:23",
+      "displaySource": "Qurʾān 7:23",
+      "verseNumbers": [
+        23
+      ],
+      "type": "Repentance",
+      "virtueKind": "sunnah",
+      "virtue": "The supplication of Ādam and Ḥawwāʾ seeking forgiveness and mercy.",
+      "grade": "Qurʾān",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-steady-heart",
+      "title": "Keep my heart firm",
+      "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ",
+      "translation": "Our Lord, do not let our hearts deviate after You have guided us, and grant us mercy from Yourself. Indeed, You are the Bestower.",
+      "source": "Qurʾān 3:8",
+      "displaySource": "Qurʾān 3:8",
+      "verseNumbers": [
+        8
+      ],
+      "type": "General",
+      "virtueKind": "sunnah",
+      "virtue": "Asking Allah for steadfastness and mercy.",
+      "grade": "Qurʾān",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-personal-requests",
+      "title": "Personal requests",
+      "arabic": "",
+      "translation": "• O Allah, grant me immense halal wealth and make me financially independent.\n• O Allah, open doors of opportunity for me that I could never have opened myself.\n• O Allah, bless my work, my business ventures, my ideas and my efforts.\n• O Allah, grant me success beyond what I can imagine, if it is good for my religion and my life.\n• O Allah, make me among those who use their wealth to benefit their families, the poor and the Muslim Ummah.\n• O Allah, grant me discipline, intelligence, wisdom and the ability to execute what is beneficial.\n• O Allah, remove my difficulties, settle my affairs and replace my hardship with ease.\n• O Allah, grant my parents health, forgiveness, mercy and Jannatul-Firdaws.\n• O Allah, forgive me, protect me from sin and make me among those whom You love.",
+      "source": "Personal requests",
+      "displaySource": "Your own words",
+      "type": "General",
+      "virtueKind": "sunnah",
+      "virtue": "Ask Allah directly in your own words.",
+      "grade": "Personal",
+      "moment": "Istighfar routine",
+      "release": 4
+    },
+    {
+      "id": "routine-salat-close",
+      "title": "Close with ṣalāh and Āmīn",
+      "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ،\nكَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ،\nاللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ،\nكَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ،\nآمِينَ يَا رَبَّ الْعَالَمِينَ",
+      "translation": "O Allah, send blessings upon Muhammad and the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim. You are Praiseworthy and Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy and Glorious. Āmīn, O Lord of all the worlds.",
+      "source": "Ṣaḥīḥ al-Bukhārī 3370; Ṣaḥīḥ Muslim 406",
+      "displaySource": "al-Bukhārī 3370; Muslim 406 · Ṣaḥīḥ",
+      "type": "General",
+      "virtueKind": "sunnah",
+      "virtue": "Close your dua with ṣalāh upon the Prophet ﷺ and Āmīn.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī, Muslim)",
+      "moment": "Istighfar routine",
+      "release": 4
     }
   ],
   "existingDuaVirtues": {
