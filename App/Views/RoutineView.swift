@@ -100,6 +100,9 @@ struct RoutineView: View {
                 }
                 .font(.footnote)
                 .foregroundStyle(SahhaluTheme.graphite)
+                .padding(.vertical, 6)
+                .padding(.trailing, 12)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .keyboardShortcut(.escape, modifiers: [])
@@ -115,6 +118,8 @@ struct RoutineView: View {
             // Balances ← Today so the title sits optically centered
             Text("← Today")
                 .font(.footnote)
+                .padding(.vertical, 6)
+                .padding(.trailing, 12)
                 .opacity(0)
         }
         .padding(.bottom, 16)
