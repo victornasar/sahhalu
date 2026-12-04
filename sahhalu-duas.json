@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "notes": "Built-in duas for Sahhalu, grouped by moment. 'type' uses the app's existing Type values. 'repeat' is how many times it is traditionally said (1 if omitted). '\\n' marks a natural pause for line breaks. Built-in duas should not be removable. 'virtueKind' is 'reward' when an authentic text promises a specific reward, or 'sunnah' when the virtue is that the Prophet ﷺ practised or taught it. 'virtue' is that promise or practice in brief; 'grade' names who graded it.",
+  "moments": {
+    "Morning": "From waking until late morning (default 4:00-11:00). Shows Morning and Morning & Evening.",
+    "Throughout the day": "Late morning to late afternoon (default 11:00-16:00). Shows Dhikr for all times, Ease & relief, Repentance, General.",
+    "Evening": "Late afternoon until night (default 16:00-20:30). Shows Evening and Morning & Evening.",
+    "Night": "After the evening until bedtime (default 20:30-22:30). Shows Dhikr for all times and Repentance.",
+    "Before sleep": "From bedtime onward (default 22:30), including when working late. Shows Before sleep."
+  },
+  "duas": [
+    {
+      "id": "waking-up",
+      "title": "On waking",
+      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا،\nوَإِلَيْهِ النُّشُورُ",
+      "translation": "All praise is for Allah, who gave us life after causing us to die, and to Him is the return.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6312",
+      "type": "Morning",
+      "note": "The first words of the day.",
+      "virtueKind": "sunnah",
+      "virtue": "The Prophet ﷺ said this on waking.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)"
+    },
+    {
+      "id": "morning-sovereignty",
+      "title": "We have entered the morning",
+      "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ،\nلَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ،\nرَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ،\nرَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ،\nرَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+      "translation": "We have entered the morning, and all dominion belongs to Allah. Praise is for Allah. There is no god but Allah alone, without partner; His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this day and what follows it, and I seek refuge in You from the evil of this day and what follows it. My Lord, I seek refuge in You from laziness and the frailty of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.",
+      "source": "Ṣaḥīḥ Muslim 2723",
+      "type": "Morning",
+      "virtueKind": "sunnah",
+      "virtue": "The Prophet ﷺ said this each morning.",
+      "grade": "Ṣaḥīḥ (Muslim)"
+    },
+    {
+      "id": "morning-by-you",
+      "title": "By You we live",
+      "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا،\nوَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+      "translation": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.",
+      "source": "Jāmiʿ al-Tirmidhī 3391",
+      "type": "Morning",
+      "virtueKind": "sunnah",
+      "virtue": "Taught by the Prophet ﷺ for the morning.",
+      "grade": "Ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "beneficial-knowledge",
+      "title": "Before the day's work",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا،\nوَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+      "translation": "O Allah, I ask You for beneficial knowledge, wholesome provision, and deeds that are accepted.",
+      "source": "Sunan Ibn Mājah 925",
+      "type": "Morning",
+      "note": "Said by the Prophet ﷺ after the Fajr prayer. A fitting intention before opening your work.",
+      "virtueKind": "sunnah",
+      "virtue": "Said by the Prophet ﷺ after the Fajr prayer.",
+      "grade": "Ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "evening-sovereignty",
+      "title": "We have entered the evening",
+      "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ،\nلَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ،\nرَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا،\nرَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ،\nرَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+      "translation": "We have entered the evening, and all dominion belongs to Allah. Praise is for Allah. There is no god but Allah alone, without partner; His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this night and what follows it, and I seek refuge in You from the evil of this night and what follows it. My Lord, I seek refuge in You from laziness and the frailty of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.",
+      "source": "Ṣaḥīḥ Muslim 2723",
+      "type": "Evening",
+      "virtueKind": "sunnah",
+      "virtue": "The Prophet ﷺ said this each evening.",
+      "grade": "Ṣaḥīḥ (Muslim)"
+    },
+    {
+      "id": "evening-by-you",
+      "title": "By You we return",
+      "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا،\nوَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+      "translation": "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.",
+      "source": "Jāmiʿ al-Tirmidhī 3391",
+      "type": "Evening",
+      "virtueKind": "sunnah",
+      "virtue": "Taught by the Prophet ﷺ for the evening.",
+      "grade": "Ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "perfect-words",
+      "title": "Refuge in His perfect words",
+      "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+      "source": "Ṣaḥīḥ Muslim 2709",
+      "type": "Evening",
+      "repeat": 3,
+      "virtueKind": "reward",
+      "virtue": "Said in the evening, nothing will harm you that night.",
+      "grade": "Ṣaḥīḥ (Muslim)"
+    },
+    {
+      "id": "nothing-harms",
+      "title": "In the name of Allah, nothing harms",
+      "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ،\nوَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "translation": "In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.",
+      "source": "Sunan Abī Dāwūd 5088; Jāmiʿ al-Tirmidhī 3388",
+      "type": "Morning & Evening",
+      "repeat": 3,
+      "virtueKind": "reward",
+      "virtue": "Said three times morning and evening, nothing will harm you.",
+      "grade": "Ṣaḥīḥ (al-Albānī); al-Tirmidhī: ḥasan ṣaḥīḥ"
+    },
+    {
+      "id": "pardon-and-wellbeing",
+      "title": "Pardon and well-being",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ،\nاللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي،\nاللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي،\nاللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي،\nوَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+      "translation": "O Allah, I ask You for pardon and well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, guard me from in front of me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being taken unawares from beneath me.",
+      "source": "Sunan Abī Dāwūd 5074; Sunan Ibn Mājah 3871",
+      "type": "Morning & Evening",
+      "note": "The Prophet ﷺ never left these words, morning or evening.",
+      "virtueKind": "sunnah",
+      "virtue": "The Prophet ﷺ never left these words, morning or evening.",
+      "grade": "Ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "ya-hayyu-ya-qayyum",
+      "title": "Do not leave me to myself",
+      "arabic": "يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ،\nأَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
+      "translation": "O Ever-Living, O Sustainer of all, by Your mercy I seek help. Set right all my affairs, and do not leave me to myself even for the blink of an eye.",
+      "source": "al-Nasāʾī, al-Sunan al-Kubrā; al-Ḥākim (graded ḥasan by al-Albānī, al-Ṣaḥīḥah 227)",
+      "type": "Morning & Evening",
+      "note": "Taught by the Prophet ﷺ to Fāṭimah to say morning and evening.",
+      "virtueKind": "sunnah",
+      "virtue": "Taught by the Prophet ﷺ to Fāṭimah for morning and evening.",
+      "grade": "Ḥasan (al-Albānī)"
+    },
+    {
+      "id": "al-ikhlas",
+      "title": "Al-Ikhlāṣ",
+      "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+      "translation": "Say: He is Allah, the One. Allah, the Self-Sufficient. He neither begets nor was begotten, and there is none comparable to Him.",
+      "source": "Sūrat al-Ikhlāṣ 112; recited morning and evening per Sunan Abī Dāwūd 5082",
+      "type": "Morning & Evening",
+      "repeat": 3,
+      "group": "The three Quls",
+      "virtueKind": "reward",
+      "virtue": "The three Quls, three times morning and evening, will suffice you against everything.",
+      "grade": "Ḥasan ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "al-falaq",
+      "title": "Al-Falaq",
+      "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      "translation": "Say: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of darkness when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies.",
+      "source": "Sūrat al-Falaq 113; recited morning and evening per Sunan Abī Dāwūd 5082",
+      "type": "Morning & Evening",
+      "repeat": 3,
+      "group": "The three Quls",
+      "virtueKind": "reward",
+      "virtue": "The three Quls, three times morning and evening, will suffice you against everything.",
+      "grade": "Ḥasan ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "an-nas",
+      "title": "An-Nās",
+      "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَٰهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَالنَّاسِ",
+      "translation": "Say: I seek refuge in the Lord of people, the King of people, the God of people, from the evil of the retreating whisperer, who whispers in the hearts of people, from among jinn and people.",
+      "source": "Sūrat al-Nās 114; recited morning and evening per Sunan Abī Dāwūd 5082",
+      "type": "Morning & Evening",
+      "repeat": 3,
+      "group": "The three Quls",
+      "virtueKind": "reward",
+      "virtue": "The three Quls, three times morning and evening, will suffice you against everything.",
+      "grade": "Ḥasan ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "sleep-in-your-name",
+      "title": "In Your name I die and live",
+      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "translation": "In Your name, O Allah, I die and I live.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6324",
+      "type": "Before sleep",
+      "virtueKind": "sunnah",
+      "virtue": "The Prophet ﷺ said this as he lay down to sleep.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)"
+    },
+    {
+      "id": "sleep-lay-down",
+      "title": "Laying down my side",
+      "arabic": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ،\nإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا،\nوَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+      "translation": "In Your name, my Lord, I lay down my side, and by You I raise it. If You take my soul, have mercy on it, and if You send it back, protect it as You protect Your righteous servants.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6320",
+      "type": "Before sleep",
+      "virtueKind": "sunnah",
+      "virtue": "Taught by the Prophet ﷺ for lying down to sleep.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)"
+    },
+    {
+      "id": "sleep-protect-me",
+      "title": "Protect me on the Day",
+      "arabic": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+      "translation": "O Allah, protect me from Your punishment on the Day You resurrect Your servants.",
+      "source": "Sunan Abī Dāwūd 5045",
+      "type": "Before sleep",
+      "repeat": 3,
+      "virtueKind": "sunnah",
+      "virtue": "The Prophet ﷺ said this three times when lying down.",
+      "grade": "Ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "ayat-al-kursi",
+      "title": "Āyat al-Kursī",
+      "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ\nلَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ\nلَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ\nمَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ\nيَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ\nوَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ\nوَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ\nوَلَا يَئُودُهُ حِفْظُهُمَا\nوَهُوَ الْعَلِيُّ الْعَظِيمُ",
+      "translation": "Allah: there is no god but Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and the earth. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they encompass nothing of His knowledge except what He wills. His Throne extends over the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Most Great.",
+      "source": "al-Baqarah 2:255; recited at bedtime per Ṣaḥīḥ al-Bukhārī 2311",
+      "type": "Before sleep",
+      "virtueKind": "reward",
+      "virtue": "At bedtime, a guardian from Allah stays with you and no devil comes near until morning. After every obligatory prayer, nothing stands between you and Paradise but death.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī 2311); after prayer: al-Nasāʾī, al-Kubrā 9848, ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "end-of-baqarah",
+      "title": "The last two verses of al-Baqarah",
+      "arabic": "آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ\nكُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ\nوَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ\nلَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ\nرَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا\nرَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا\nرَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ\nوَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا\nأَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+      "translation": "The Messenger believes in what was sent down to him from his Lord, and so do the believers. Each believes in Allah, His angels, His books and His messengers: 'We make no distinction between any of His messengers.' And they say, 'We hear and we obey. Your forgiveness, our Lord; to You is the return.' Allah does not burden a soul beyond what it can bear. It gains what good it has earned and bears what evil it has earned. Our Lord, do not hold us accountable if we forget or err. Our Lord, do not lay on us a burden like the one You laid on those before us. Our Lord, do not burden us with what we cannot bear. Pardon us, forgive us and have mercy on us. You are our Protector, so grant us victory over the disbelieving people.",
+      "source": "al-Baqarah 2:285–286; recited at night per Ṣaḥīḥ al-Bukhārī 5009",
+      "type": "Before sleep",
+      "note": "Whoever recites them at night, they will suffice him.",
+      "virtueKind": "reward",
+      "virtue": "Recited at night, they will suffice you.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)"
+    },
+    {
+      "id": "tasbih-fatimah",
+      "title": "Before sleep: glorify, praise, magnify",
+      "arabic": "سُبْحَانَ اللَّهِ\nالْحَمْدُ لِلَّهِ\nاللَّهُ أَكْبَرُ",
+      "translation": "Glory be to Allah (33 times). All praise is for Allah (33 times). Allah is the Greatest (34 times).",
+      "source": "Ṣaḥīḥ al-Bukhārī 3705; Ṣaḥīḥ Muslim 2727",
+      "type": "Before sleep",
+      "repeat": 100,
+      "note": "Taught by the Prophet ﷺ to ʿAlī and Fāṭimah as better for them than a servant. Count 33, 33, then 34.",
+      "virtueKind": "reward",
+      "virtue": "Better for you than a servant.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī, Muslim)"
+    },
+    {
+      "id": "end-of-sitting",
+      "title": "Closing a sitting",
+      "arabic": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ،\nأَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+      "translation": "Glory and praise be to You, O Allah. I bear witness that there is no god but You. I ask Your forgiveness and I turn to You in repentance.",
+      "source": "Jāmiʿ al-Tirmidhī 3433; Sunan Abī Dāwūd 4859",
+      "type": "Dhikr for all times",
+      "note": "Said when getting up from a gathering. A good close to a meeting, a work session, or the end of the workday.",
+      "virtueKind": "reward",
+      "virtue": "Whatever happened in that sitting is forgiven.",
+      "grade": "Ṣaḥīḥ (al-Tirmidhī: ḥasan ṣaḥīḥ; al-Albānī)"
+    },
+    {
+      "id": "dua-of-yunus",
+      "title": "The dua of Yūnus",
+      "arabic": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ\nإِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+      "translation": "There is no god but You, glory be to You. Indeed, I have been among the wrongdoers.",
+      "source": "al-Anbiyāʾ 21:87; Jāmiʿ al-Tirmidhī 3505",
+      "type": "Ease & relief",
+      "note": "No Muslim calls on Allah with it in any matter without being answered.",
+      "virtueKind": "reward",
+      "virtue": "No Muslim calls on Allah with it in any matter without being answered.",
+      "grade": "Ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "worry-and-grief",
+      "title": "From worry and grief",
+      "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ،\nوَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ،\nوَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
+      "translation": "O Allah, I seek refuge in You from worry and grief, from helplessness and laziness, from miserliness and cowardice, from the burden of debt and from being overpowered by others.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6369",
+      "type": "Ease & relief",
+      "virtueKind": "sunnah",
+      "virtue": "The Prophet ﷺ said this often.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)"
+    },
+    {
+      "id": "allah-suffices",
+      "title": "Allah is enough for us",
+      "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+      "translation": "Allah is sufficient for us, and He is the best Disposer of affairs.",
+      "source": "Āl ʿImrān 3:173",
+      "type": "Ease & relief",
+      "virtueKind": "reward",
+      "virtue": "Said by Ibrāhīm in the fire and by the Prophet ﷺ when threatened; Allah says they returned with favour and bounty, untouched by harm (3:174).",
+      "grade": "Qurʾān; Ṣaḥīḥ al-Bukhārī 4563"
+    },
+    {
+      "id": "increase-knowledge",
+      "title": "Increase me in knowledge",
+      "arabic": "رَّبِّ زِدْنِي عِلْمًا",
+      "translation": "My Lord, increase me in knowledge.",
+      "source": "Ṭā Hā 20:114",
+      "type": "General",
+      "note": "For study, learning, and work that asks a lot of the mind.",
+      "virtueKind": "sunnah",
+      "virtue": "Allah instructed the Prophet ﷺ to ask this.",
+      "grade": "Qurʾān"
+    },
+    {
+      "id": "steady-heart",
+      "title": "Keep my heart firm",
+      "arabic": "يَا مُقَلِّبَ الْقُلُوبِ،\nثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ",
+      "translation": "O Turner of hearts, keep my heart firm upon Your religion.",
+      "source": "Jāmiʿ al-Tirmidhī 2140",
+      "type": "General",
+      "note": "The supplication the Prophet ﷺ made most often.",
+      "virtueKind": "sunnah",
+      "virtue": "The supplication the Prophet ﷺ made most often.",
+      "grade": "Ḥasan (al-Tirmidhī)"
+    },
+    {
+      "id": "for-parents",
+      "title": "For my parents",
+      "arabic": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+      "translation": "My Lord, have mercy on them as they raised me when I was small.",
+      "source": "al-Isrāʾ 17:24",
+      "type": "General",
+      "virtueKind": "sunnah",
+      "virtue": "Allah commands us to pray this for our parents.",
+      "grade": "Qurʾān"
+    },
+    {
+      "id": "salawat",
+      "title": "Blessings on the Prophet ﷺ",
+      "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ",
+      "translation": "O Allah, send blessings and peace upon our Prophet Muhammad.",
+      "source": "Whoever sends one blessing, Allah sends ten upon him: Ṣaḥīḥ Muslim 408",
+      "type": "Dhikr for all times",
+      "repeat": 10,
+      "virtueKind": "reward",
+      "virtue": "For one blessing you send, Allah sends ten upon you.",
+      "grade": "Ṣaḥīḥ (Muslim)"
+    },
+    {
+      "id": "istighfar",
+      "title": "Seeking forgiveness through the day",
+      "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+      "translation": "I seek Allah's forgiveness and turn to Him in repentance.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6307",
+      "type": "Repentance",
+      "repeat": 70,
+      "note": "The Prophet ﷺ sought forgiveness more than seventy times a day.",
+      "virtueKind": "sunnah",
+      "virtue": "The Prophet ﷺ sought forgiveness more than seventy times a day.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)"
+    },
+    {
+      "id": "tahlil-100",
+      "title": "There is no god but Allah",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ،\nلَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      "translation": "There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things.",
+      "source": "Ṣaḥīḥ al-Bukhārī 3293; Ṣaḥīḥ Muslim 2691",
+      "type": "Dhikr for all times",
+      "repeat": 100,
+      "note": "Said a hundred times in a day, it is like freeing ten slaves and is a protection until evening.",
+      "virtueKind": "reward",
+      "virtue": "A hundred times in a day: like freeing ten slaves, a hundred good deeds written, a hundred sins erased, and protection from Shayṭān until evening.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī, Muslim)"
+    },
+    {
+      "id": "light-heavy",
+      "title": "Light on the tongue, heavy on the Scale",
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ،\nسُبْحَانَ اللَّهِ الْعَظِيمِ",
+      "translation": "Glory be to Allah and praise be to Him; glory be to Allah, the Magnificent.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6406",
+      "type": "Dhikr for all times",
+      "virtueKind": "reward",
+      "virtue": "Two phrases light on the tongue, heavy on the Scale, and beloved to the Most Merciful.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī, Muslim)"
+    },
+    {
+      "id": "palm-in-paradise",
+      "title": "A palm tree in Paradise",
+      "arabic": "سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ",
+      "translation": "Glory be to Allah, the Magnificent, and praise be to Him.",
+      "source": "Jāmiʿ al-Tirmidhī 3464",
+      "type": "Dhikr for all times",
+      "virtueKind": "reward",
+      "virtue": "Each time, a date palm is planted for you in Paradise.",
+      "grade": "Ṣaḥīḥ (al-Albānī)"
+    },
+    {
+      "id": "juwayriyah",
+      "title": "Outweighing the whole morning",
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ،\nعَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ،\nوَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
+      "translation": "Glory be to Allah and praise be to Him, as many times as the number of His creation, as much as pleases Him, as much as the weight of His Throne, and as much as the ink of His words.",
+      "source": "Ṣaḥīḥ Muslim 2726",
+      "type": "Morning",
+      "repeat": 3,
+      "virtueKind": "reward",
+      "virtue": "Said three times, these words outweigh all the dhikr made from dawn until mid-morning.",
+      "grade": "Ṣaḥīḥ (Muslim)"
+    },
+    {
+      "id": "most-beloved-words",
+      "title": "The most beloved words",
+      "arabic": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ،\nوَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
+      "translation": "Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the Greatest.",
+      "source": "Ṣaḥīḥ Muslim 2137",
+      "type": "Dhikr for all times",
+      "virtueKind": "reward",
+      "virtue": "The four words most beloved to Allah.",
+      "grade": "Ṣaḥīḥ (Muslim)"
+    },
+    {
+      "id": "waking-in-the-night",
+      "title": "Waking in the night",
+      "moment": "Night",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ،\nالْحَمْدُ لِلَّهِ، وَسُبْحَانَ اللَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ،\nوَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ،\nاللَّهُمَّ اغْفِرْ لِي",
+      "translation": "There is no god but Allah alone, without partner; His is the dominion and the praise, and He has power over all things. All praise is for Allah, glory be to Allah, there is no god but Allah, and Allah is the Greatest. There is no might nor power except through Allah. O Allah, forgive me.",
+      "source": "Ṣaḥīḥ al-Bukhārī 1154",
+      "type": "General",
+      "note": "For when you wake, or are still up, deep in the night.",
+      "virtueKind": "reward",
+      "virtue": "Whoever says this on waking at night and then asks, is answered; and if he makes wuḍūʾ and prays, his prayer is accepted.",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)"
+    },
+    {
+      "id": "for-others",
+      "title": "For someone you love",
+      "arabic": "رَبَّنَا اغْفِرْ لَنَا\nوَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ",
+      "translation": "Our Lord, forgive us and our brothers who preceded us in faith.",
+      "source": "al-Ḥashr 59:10; virtue in Ṣaḥīḥ Muslim 2732",
+      "type": "General",
+      "note": "Name someone in your heart as you say it: a parent, a friend, someone who is struggling.",
+      "virtueKind": "reward",
+      "virtue": "When you pray for another in their absence, an angel says: 'Āmīn, and for you the same.'",
+      "grade": "Ṣaḥīḥ (Muslim)"
+    }
+  ],
+  "existingDuaVirtues": {
+    "The best way to ask forgiveness": {
+      "virtueKind": "reward",
+      "virtue": "Said with certainty in the morning and dying before evening, or at night and dying before morning, you will be among the people of Paradise.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6306",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)",
+      "type": "Morning & Evening"
+    },
+    "A hundred times a day": {
+      "virtueKind": "reward",
+      "virtue": "Your sins are forgiven, even if they were like the foam of the sea.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6405",
+      "grade": "Ṣaḥīḥ (al-Bukhārī, Muslim)",
+      "type": "Morning & Evening"
+    },
+    "A treasure of Paradise": {
+      "virtueKind": "reward",
+      "virtue": "A treasure from the treasures of Paradise.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6384",
+      "grade": "Ṣaḥīḥ (al-Bukhārī, Muslim)"
+    },
+    "Turning back in repentance": {
+      "virtueKind": "reward",
+      "virtue": "You are forgiven, even if you had fled from battle.",
+      "source": "Sunan Abī Dāwūd 1517",
+      "grade": "Ṣaḥīḥ (al-Albānī)"
+    },
+    "Good in both worlds": {
+      "virtueKind": "sunnah",
+      "virtue": "The supplication the Prophet ﷺ made most often.",
+      "source": "Ṣaḥīḥ al-Bukhārī 6389",
+      "grade": "Ṣaḥīḥ (al-Bukhārī)"
+    },
+    "Dua of Mūsā": {
+      "virtueKind": "sunnah",
+      "virtue": "The dua of Prophet Mūsā before a great task, preserved in the Qurʾān.",
+      "source": "Ṭā Hā 20:25–26",
+      "grade": "Qurʾān"
+    },
+    "Ease in what is difficult": {
+      "virtueKind": "sunnah",
+      "virtue": "Taught by the Prophet ﷺ.",
+      "source": "Ṣaḥīḥ Ibn Ḥibbān",
+      "grade": "Ṣaḥīḥ (Ibn Ḥibbān)"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+SahhaluCore/.build/
+dist/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+*.zip
+Sahhalu Logo Assets/
+
