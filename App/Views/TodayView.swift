@@ -51,6 +51,14 @@ struct TodayView: View {
                         }
                     }
                 )
+            case .friday:
+                FridayView(
+                    onBack: {
+                        withAnimation(SahhaluTheme.settle) {
+                            store.activePage = .today
+                        }
+                    }
+                )
             case .routine:
                 RoutineView(
                     onBack: {
@@ -175,6 +183,16 @@ struct TodayView: View {
                     ) {
                         withAnimation(SahhaluTheme.settle) {
                             store.activePage = .routine
+                        }
+                    }
+
+                    QuietIconButton(
+                        systemName: "sunset",
+                        tooltip: "Friday hour",
+                        accessibilityLabel: "Friday hour"
+                    ) {
+                        withAnimation(SahhaluTheme.settle) {
+                            store.activePage = .friday
                         }
                     }
 

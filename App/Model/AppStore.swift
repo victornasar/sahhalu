@@ -16,6 +16,7 @@ final class AppStore {
         case settings
         case guide
         case routine
+        case friday
     }
 
     static let shared = AppStore()
@@ -201,6 +202,13 @@ final class AppStore {
         var progress = currentSitting().progress
         progress.continuedWithDhikr = true
         mutate { $0.sitting = progress }
+    }
+
+    // MARK: - Friday hour
+
+    /// Where the Friday hour stands now. Maghrib comes from today's prayer times, so it needs a location.
+    func fridayHourStatus(at now: Date = .now) -> FridayHourStatus {
+        FridayHour.status(at: now, maghrib: todayPrayerSchedule(at: now)?.maghrib, calendar: calendar)
     }
 
     // MARK: - Istighfar routine
