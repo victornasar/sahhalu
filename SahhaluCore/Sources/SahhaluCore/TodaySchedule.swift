@@ -72,6 +72,30 @@ public enum DaySchedule {
         return .night
     }
 
+    /// The moment in effect at `date` using local salat times:
+    /// Morning = Fajr→Dhuhr, Throughout the day = Dhuhr→Asr, Evening = Asr→Isha,
+    /// Night = Isha→Bedtime, Before sleep = Bedtime→Fajr.
+    public static func moment(
+        at date: Date,
+        prayerSchedule: PrayerSchedule,
+        bedtime: TimeOfDay = defaultBedtime,
+        calendar: Calendar
+    ) -> DayMoment {
+        let minutes = minutesOfDay(date, calendar: calendar)
+        let bed = clampedBedtime(bedtime)
+        let fajrMinutes = prayerSchedule.fajr.hour * 60 + prayerSchedule.fajr.minute
+        let dhuhrMinutes = prayerSchedule.dhuhr.hour * 60 + prayerSchedule.dhuhr.minute
+        let asrMinutes = prayerSchedule.asr.hour * 60 + prayerSchedule.asr.minute
+        let ishaMinutes = prayerSchedule.isha.hour * 60 + prayerSchedule.isha.minute
+        let bedMinutes = bed.hour * 60 + bed.minute
+
+        if minutes >= bedMinutes || minutes < fajrMinutes { return .beforeSleep }
+        if minutes < dhuhrMinutes { return .morning }
+        if minutes < asrMinutes { return .throughTheDay }
+        if minutes < ishaMinutes { return .evening }
+        return .night
+    }
+
     /// Whether a dua was explicitly set to Done for today.
     public static func isDoneForToday(_ item: DuaItem) -> Bool {
         item.scheduleMoment == DayMoment.doneForToday.rawValue
@@ -122,9 +146,9 @@ public enum DuaRotation {
 }
 
 /// What has been said in one sitting: one moment on one day. Held in memory, so a new moment or day starts fresh.
-public struct SittingProgress: Equatable, Sendable {
+public struct SittingProgress: Codable, Equatable, Sendable {
     /// One saying of a dua, kept so Undo can take it back.
-    public struct Press: Equatable, Sendable {
+    public struct Press: Codable, Equatable, Sendable {
         public let duaID: UUID
         public let previousCount: Int
         public let completedDua: Bool
@@ -138,15 +162,35 @@ public struct SittingProgress: Equatable, Sendable {
     /// The dua the user moved to with Next. Cleared when a saying is made.
     public private(set) var focusID: UUID?
     public private(set) var presses: [Press] = []
+    /// When the most recent dua in this sitting was finished.
+    public private(set) var completedAt: Date?
+    /// True once the user chose "Continue with dhikr →" after finishing the moment's set.
+    public var continuedWithDhikr: Bool = false
 
     public init(key: String) {
         self.key = key
     }
 
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        key = try container.decode(String.self, forKey: .key)
+        completedIDs = try container.decodeIfPresent(Set<UUID>.self, forKey: .completedIDs) ?? []
+        counts = try container.decodeIfPresent([UUID: Int].self, forKey: .counts) ?? [:]
+        focusID = try container.decodeIfPresent(UUID.self, forKey: .focusID)
+        presses = try container.decodeIfPresent([Press].self, forKey: .presses) ?? []
+        completedAt = try container.decodeIfPresent(Date.self, forKey: .completedAt)
+        continuedWithDhikr = try container.decodeIfPresent(Bool.self, forKey: .continuedWithDhikr) ?? false
+    }
+
     /// Identifies the sitting: the day it belongs to and its moment. Before sleep after midnight belongs to the evening before.
-    public static func key(at date: Date, moment: DayMoment, calendar: Calendar) -> String {
+    public static func key(
+        at date: Date,
+        moment: DayMoment,
+        morningStartMinutes: Int = 4 * 60,
+        calendar: Calendar
+    ) -> String {
         var anchor = date
-        if moment == .beforeSleep, DaySchedule.minutesOfDay(date, calendar: calendar) < DaySchedule.morningStart {
+        if moment == .beforeSleep, DaySchedule.minutesOfDay(date, calendar: calendar) < morningStartMinutes {
             anchor = calendar.date(byAdding: .day, value: -1, to: date) ?? date
         }
         let day = Int(calendar.startOfDay(for: anchor).timeIntervalSince1970)
@@ -159,12 +203,13 @@ public struct SittingProgress: Equatable, Sendable {
 
     /// Counts one saying of `dua`. Returns true when this saying finishes the dua.
     @discardableResult
-    public mutating func press(_ dua: DuaItem) -> Bool {
+    public mutating func press(_ dua: DuaItem, at moment: Date = .now) -> Bool {
         let previous = count(for: dua.id)
         let finishes = previous + 1 >= max(dua.repeatCount, 1)
         if finishes {
             counts[dua.id] = nil
             completedIDs.insert(dua.id)
+            completedAt = moment
         } else {
             counts[dua.id] = previous + 1
         }
@@ -185,6 +230,7 @@ public struct SittingProgress: Equatable, Sendable {
         counts[last.duaID] = last.previousCount == 0 ? nil : last.previousCount
         if last.completedDua {
             completedIDs.remove(last.duaID)
+            continuedWithDhikr = false
         }
         focusID = nil
         return last
@@ -210,6 +256,12 @@ public struct TodayPlan: Equatable, Sendable {
     /// Sayings so far for the current dua, out of `repeatCount`.
     public let sayingsSoFar: Int
     public let repeatCount: Int
+    /// True when every dua in this moment has been completed.
+    public let isSetComplete: Bool
+    /// When the set finished, if known.
+    public let completedAt: Date?
+    /// True when the user chose to continue with all-day dhikr after finishing the set.
+    public let continuedWithDhikr: Bool
 }
 
 public enum TodayPlanner {
@@ -220,6 +272,7 @@ public enum TodayPlanner {
         let current = candidates.first { $0.id == sitting.focusID } ?? candidates.first
 
         let done = members.filter { sitting.completedIDs.contains($0.id) }.count
+        let isSetComplete = !members.isEmpty && done >= members.count
         var position: Int?
         var total: Int?
         if !isFallback {
@@ -235,7 +288,10 @@ public enum TodayPlanner {
             sittingTotal: total,
             completedCount: done,
             sayingsSoFar: current.map { sitting.count(for: $0.id) } ?? 0,
-            repeatCount: max(current?.repeatCount ?? 1, 1)
+            repeatCount: max(current?.repeatCount ?? 1, 1),
+            isSetComplete: isSetComplete,
+            completedAt: sitting.completedAt,
+            continuedWithDhikr: sitting.continuedWithDhikr
         )
     }
 

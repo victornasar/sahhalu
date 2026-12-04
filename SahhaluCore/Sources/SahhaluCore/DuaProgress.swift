@@ -27,6 +27,10 @@ public struct DuaItem: Codable, Identifiable, Equatable, Sendable {
     public var arabic: String
     public var text: String
     public var source: String
+    /// Optional short source line for Today (e.g. "Abū Dāwūd 5082 · Ḥasan ṣaḥīḥ"). Full `source` stays in My duas.
+    public var displaySource: String?
+    /// Optional Qur'an verse numbers aligned with the verses in `arabic`, used to render `﴿n﴾` markers in flowing mode.
+    public var verseNumbers: [Int]?
     public var category: DuaCategory?
     public var virtue: String
     public var virtueKind: VirtueKind?
@@ -47,6 +51,8 @@ public struct DuaItem: Codable, Identifiable, Equatable, Sendable {
         arabic: String = "",
         text: String,
         source: String = "",
+        displaySource: String? = nil,
+        verseNumbers: [Int]? = nil,
         category: DuaCategory? = nil,
         virtue: String = "",
         virtueKind: VirtueKind? = nil,
@@ -64,6 +70,8 @@ public struct DuaItem: Codable, Identifiable, Equatable, Sendable {
         self.arabic = arabic
         self.text = text
         self.source = source
+        self.displaySource = displaySource
+        self.verseNumbers = verseNumbers
         self.category = category
         self.virtue = virtue
         self.virtueKind = virtueKind
@@ -84,6 +92,8 @@ public struct DuaItem: Codable, Identifiable, Equatable, Sendable {
         arabic = try container.decodeIfPresent(String.self, forKey: .arabic) ?? ""
         text = try container.decode(String.self, forKey: .text)
         source = try container.decodeIfPresent(String.self, forKey: .source) ?? ""
+        displaySource = try container.decodeIfPresent(String.self, forKey: .displaySource)
+        verseNumbers = try container.decodeIfPresent([Int].self, forKey: .verseNumbers)
         category = try container.decodeIfPresent(DuaCategory.self, forKey: .category)
         virtue = try container.decodeIfPresent(String.self, forKey: .virtue) ?? ""
         virtueKind = try container.decodeIfPresent(VirtueKind.self, forKey: .virtueKind)
@@ -339,6 +349,17 @@ public enum ArabicText {
         return 25
     }
 
+    /// Converts an integer (e.g. 285) into Arabic-Indic digits (e.g. "٢٨٥") for Qur'an verse markers `﴿٢٨٥﴾`.
+    public static func arabicIndic(_ number: Int) -> String {
+        let digits: [Character] = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
+        return String(String(number).map { ch in
+            if let value = ch.wholeNumberValue, value >= 0, value < 10 {
+                return digits[value]
+            }
+            return ch
+        })
+    }
+
     /// Formats a dua's source and grade into one quiet citation line (e.g. "Ṣaḥīḥ al-Bukhārī 6306 · Ṣaḥīḥ").
     public static func citationLine(source: String, grade: String) -> String {
         let trimmedSource = source.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -353,6 +374,23 @@ public enum ArabicText {
             }
             return "\(trimmedSource) · \(shortGrade)"
         }
+    }
+
+    /// Short citation for Today: uses `displaySource` if set, otherwise takes the primary reference before `;` or ` / `.
+    public static func shortDisplaySource(displaySource: String?, source: String, grade: String) -> String {
+        if let explicit = displaySource?.trimmingCharacters(in: .whitespacesAndNewlines), !explicit.isEmpty {
+            return explicit
+        }
+        let trimmed = source.trimmingCharacters(in: .whitespacesAndNewlines)
+        let primary: String
+        if let semi = trimmed.firstIndex(of: ";") {
+            primary = trimmed[..<semi].trimmingCharacters(in: .whitespacesAndNewlines)
+        } else if let slash = trimmed.range(of: " / ") {
+            primary = trimmed[..<slash.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines)
+        } else {
+            primary = trimmed
+        }
+        return citationLine(source: primary, grade: grade)
     }
 
     private static func shortGradeLabel(_ grade: String) -> String {

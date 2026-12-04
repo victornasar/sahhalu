@@ -26,6 +26,10 @@ public struct ReminderSettings: Codable, Equatable, Sendable {
     public var eveningStart: TimeOfDay
     /// When Today switches to the Before sleep duas. Saved notebooks without it get the default.
     public var bedtime: TimeOfDay
+    /// Optional geographic location for local salat times. When nil, manual moment times are used.
+    public var location: LocationCoordinate?
+    /// Calculation convention used when `location` is set.
+    public var calculationMethod: PrayerCalculationMethod
 
     public init(
         isEnabled: Bool = true,
@@ -36,13 +40,17 @@ public struct ReminderSettings: Codable, Equatable, Sendable {
         ],
         morningStart: TimeOfDay = DaySchedule.defaultMorningStart,
         eveningStart: TimeOfDay = DaySchedule.defaultEveningStart,
-        bedtime: TimeOfDay = DaySchedule.defaultBedtime
+        bedtime: TimeOfDay = DaySchedule.defaultBedtime,
+        location: LocationCoordinate? = nil,
+        calculationMethod: PrayerCalculationMethod = .automatic
     ) {
         self.isEnabled = isEnabled
         self.times = times
         self.morningStart = DaySchedule.clampedMorningStart(morningStart)
         self.eveningStart = DaySchedule.clampedEveningStart(eveningStart)
         self.bedtime = DaySchedule.clampedBedtime(bedtime)
+        self.location = location
+        self.calculationMethod = calculationMethod
     }
 
     public init(from decoder: Decoder) throws {
@@ -58,6 +66,8 @@ public struct ReminderSettings: Codable, Equatable, Sendable {
         bedtime = DaySchedule.clampedBedtime(
             try container.decodeIfPresent(TimeOfDay.self, forKey: .bedtime) ?? DaySchedule.defaultBedtime
         )
+        location = try container.decodeIfPresent(LocationCoordinate.self, forKey: .location)
+        calculationMethod = try container.decodeIfPresent(PrayerCalculationMethod.self, forKey: .calculationMethod) ?? .automatic
     }
 }
 

@@ -7,6 +7,10 @@ struct SettingsView: View {
 
     var onBack: () -> Void
 
+    @State private var locationQuery = ""
+    @State private var isLookingUpLocation = false
+    @State private var locationError: String?
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // Header: ← Today · Settings
@@ -109,35 +113,113 @@ struct SettingsView: View {
                     sectionHeader("Moments")
 
                     row {
-                        Text("Morning begins")
+                        TextField("City or lat, lon (e.g. San Diego)", text: $locationQuery)
+                            .textFieldStyle(.plain)
                             .font(.subheadline)
                             .foregroundStyle(SahhaluTheme.midad)
-                        Spacer()
-                        DatePicker(
-                            "Morning",
-                            selection: Binding(
-                                get: { store.state.reminders.morningStart.date },
-                                set: { store.setMorningStart(TimeOfDay($0)) }
-                            ),
-                            displayedComponents: .hourAndMinute
-                        )
-                        .labelsHidden()
+                            .onSubmit { resolveManualLocation() }
+
+                        if isLookingUpLocation {
+                            ProgressView()
+                                .controlSize(.small)
+                        } else {
+                            Button("Set") {
+                                resolveManualLocation()
+                            }
+                            .buttonStyle(.plain)
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(SahhaluTheme.fajr)
+                            .disabled(locationQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+                            Button("Use my location") {
+                                useCurrentLocation()
+                            }
+                            .buttonStyle(.plain)
+                            .font(.footnote)
+                            .foregroundStyle(SahhaluTheme.graphite)
+                        }
                     }
 
-                    row {
-                        Text("Evening begins")
-                            .font(.subheadline)
-                            .foregroundStyle(SahhaluTheme.midad)
-                        Spacer()
-                        DatePicker(
-                            "Evening",
-                            selection: Binding(
-                                get: { store.state.reminders.eveningStart.date },
-                                set: { store.setEveningStart(TimeOfDay($0)) }
-                            ),
-                            displayedComponents: .hourAndMinute
-                        )
-                        .labelsHidden()
+                    if let location = store.state.reminders.location {
+                        row {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(location.label.isEmpty ? String(format: "%.2f, %.2f", location.latitude, location.longitude) : location.label)
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(SahhaluTheme.midad)
+                                if let schedule = store.todayPrayerSchedule() {
+                                    Text(prayerSummary(schedule))
+                                        .font(.caption)
+                                        .foregroundStyle(SahhaluTheme.graphite)
+                                }
+                            }
+                            Spacer()
+                            Button("Clear") {
+                                store.setLocation(nil)
+                                locationError = nil
+                            }
+                            .buttonStyle(.plain)
+                            .font(.footnote)
+                            .foregroundStyle(SahhaluTheme.graphite)
+                        }
+
+                        row {
+                            Text("Calculation method")
+                                .font(.subheadline)
+                                .foregroundStyle(SahhaluTheme.midad)
+                            Spacer()
+                            Picker(
+                                "Calculation method",
+                                selection: Binding(
+                                    get: { store.state.reminders.calculationMethod },
+                                    set: { store.setCalculationMethod($0) }
+                                )
+                            ) {
+                                ForEach(PrayerCalculationMethod.allCases, id: \.self) { method in
+                                    Text(method.label).tag(method)
+                                }
+                            }
+                            .labelsHidden()
+                            .pickerStyle(.menu)
+                        }
+                    } else {
+                        row {
+                            Text("Morning begins")
+                                .font(.subheadline)
+                                .foregroundStyle(SahhaluTheme.midad)
+                            Spacer()
+                            DatePicker(
+                                "Morning",
+                                selection: Binding(
+                                    get: { store.state.reminders.morningStart.date },
+                                    set: { store.setMorningStart(TimeOfDay($0)) }
+                                ),
+                                displayedComponents: .hourAndMinute
+                            )
+                            .labelsHidden()
+                        }
+
+                        row {
+                            Text("Evening begins")
+                                .font(.subheadline)
+                                .foregroundStyle(SahhaluTheme.midad)
+                            Spacer()
+                            DatePicker(
+                                "Evening",
+                                selection: Binding(
+                                    get: { store.state.reminders.eveningStart.date },
+                                    set: { store.setEveningStart(TimeOfDay($0)) }
+                                ),
+                                displayedComponents: .hourAndMinute
+                            )
+                            .labelsHidden()
+                        }
+                    }
+
+                    if let locationError {
+                        Text(locationError)
+                            .font(.caption)
+                            .foregroundStyle(SahhaluTheme.graphite)
+                            .padding(.top, 6)
                     }
 
                     row {
@@ -156,7 +238,7 @@ struct SettingsView: View {
                         .labelsHidden()
                     }
 
-                    Text("Bedtime switches Today to the Before sleep duas, including when you're working late.")
+                    Text("Set a city or coordinates to follow local salat times (Fajr, Dhuhr, Asr, Isha), or leave blank for manual times. Bedtime switches Today to Before sleep.")
                         .font(.caption)
                         .foregroundStyle(SahhaluTheme.graphite.opacity(0.8))
                         .lineSpacing(3)
@@ -247,5 +329,43 @@ struct SettingsView: View {
                 .fill(SahhaluTheme.hairline)
                 .frame(height: 1)
         }
+    }
+
+    private func resolveManualLocation() {
+        let query = locationQuery
+        isLookingUpLocation = true
+        locationError = nil
+        Task { @MainActor in
+            defer { isLookingUpLocation = false }
+            do {
+                let resolved = try await LocationProvider.shared.resolve(query: query)
+                store.setLocation(resolved)
+                locationQuery = ""
+            } catch {
+                locationError = error.localizedDescription
+            }
+        }
+    }
+
+    private func useCurrentLocation() {
+        isLookingUpLocation = true
+        locationError = nil
+        Task { @MainActor in
+            defer { isLookingUpLocation = false }
+            do {
+                let resolved = try await LocationProvider.shared.requestCurrentLocation()
+                store.setLocation(resolved)
+                locationQuery = ""
+            } catch {
+                locationError = error.localizedDescription
+            }
+        }
+    }
+
+    private func prayerSummary(_ schedule: PrayerSchedule) -> String {
+        func fmt(_ t: TimeOfDay) -> String {
+            t.date.formatted(date: .omitted, time: .shortened)
+        }
+        return "Fajr \(fmt(schedule.fajr)) · Dhuhr \(fmt(schedule.dhuhr)) · Asr \(fmt(schedule.asr)) · Maghrib \(fmt(schedule.maghrib)) · Isha \(fmt(schedule.isha))"
     }
 }

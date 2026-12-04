@@ -26,6 +26,8 @@
 	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Sahhalu uses your location only to compute local salat times for your daily duas.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

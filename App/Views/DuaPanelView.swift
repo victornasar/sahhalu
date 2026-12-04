@@ -189,6 +189,7 @@ struct DuaPanelView: View {
     // MARK: - Actions
 
     private func triggerMakeDua() {
+        guard !justMadeDua else { return }
         onUserInteraction?()
         // A dua with a repeat count only acknowledges on its last saying.
         guard store.makeDua() else { return }

@@ -9,19 +9,25 @@ public struct AppState: Codable, Equatable, Sendable {
     public var showPanelOnWake: Bool
     /// Which starter set this notebook has received. Nil means saved before versioning (set 1 only).
     public var starterVersion: Int?
+    /// The current sitting's progress, so a relaunch or new build resumes where you left off.
+    public var sitting: SittingProgress?
+    /// Per-dua translation visibility overrides (toggled with T on long duas).
+    public var translationVisibilityOverrides: [UUID: Bool]
 
     public init(
         dua: DuaLog = DuaLog(),
         duaItems: [DuaItem] = StarterDuas.initial(),
         reminders: ReminderSettings = ReminderSettings(),
         showPanelOnWake: Bool = true,
-        starterVersion: Int? = StarterDuas.currentVersion
+        starterVersion: Int? = StarterDuas.currentVersion,
+        translationVisibilityOverrides: [UUID: Bool] = [:]
     ) {
         self.dua = dua
         self.duaItems = duaItems
         self.reminders = reminders
         self.showPanelOnWake = showPanelOnWake
         self.starterVersion = starterVersion
+        self.translationVisibilityOverrides = translationVisibilityOverrides
     }
 
     public init(from decoder: Decoder) throws {
@@ -31,6 +37,8 @@ public struct AppState: Codable, Equatable, Sendable {
         reminders = try container.decode(ReminderSettings.self, forKey: .reminders)
         showPanelOnWake = try container.decodeIfPresent(Bool.self, forKey: .showPanelOnWake) ?? false
         starterVersion = try container.decodeIfPresent(Int.self, forKey: .starterVersion)
+        sitting = try container.decodeIfPresent(SittingProgress.self, forKey: .sitting)
+        translationVisibilityOverrides = try container.decodeIfPresent([UUID: Bool].self, forKey: .translationVisibilityOverrides) ?? [:]
     }
 
     /// Adds starters introduced since this notebook was saved, and refreshes unedited starters from the catalogue.

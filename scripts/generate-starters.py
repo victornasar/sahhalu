@@ -33,7 +33,7 @@ CATEGORY = {
 VIRTUE_KINDS = {"reward", "sunnah"}
 KNOWN_FIELDS = {
     "id", "title", "arabic", "translation", "source", "type", "note",
-    "virtueKind", "virtue", "grade", "repeat", "group", "moment",
+    "virtueKind", "virtue", "grade", "repeat", "group", "moment", "verseNumbers",
 }
 
 
@@ -60,6 +60,13 @@ def dua_call(dua: dict) -> str:
         f"arabic: {swift_string(dua.get('arabic', ''))}",
         f"text: {swift_string(dua['translation'])}",
         f"source: {swift_string(dua.get('source', ''))}",
+    ]
+    if "verseNumbers" in dua:
+        numbers = [int(n) for n in dua["verseNumbers"]]
+        if len(numbers) != len(dua.get("arabic", "").split("\n")):
+            raise SystemExit(f"{dua['id']}: verseNumbers must have one entry per Arabic line")
+        args.append(f"verseNumbers: [{', '.join(str(n) for n in numbers)}]")
+    args += [
         f"category: .{CATEGORY[dua['type']]}",
         f"virtue: {swift_string(dua.get('virtue', ''))}",
         f"virtueKind: .{dua['virtueKind']}",

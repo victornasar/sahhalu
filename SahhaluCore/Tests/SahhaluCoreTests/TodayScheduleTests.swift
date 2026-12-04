@@ -256,6 +256,20 @@ struct TodayScheduleTests {
         #expect(ArabicText.citationLine(source: "Ṭā Hā 20:25–26", grade: "Qurʾān") == "Ṭā Hā 20:25–26 · Qurʾān")
     }
 
+    @Test("Sitting progress survives saving and reloading the notebook")
+    func sittingProgressPersists() throws {
+        let surah = Self.dua("ikhlas", category: .morning, repeatCount: 3)
+        var sitting = SittingProgress(key: "day|Morning")
+        sitting.press(surah)
+        var state = AppState(duaItems: [surah])
+        state.sitting = sitting
+
+        let data = try JSONEncoder().encode(state)
+        let decoded = try JSONDecoder().decode(AppState.self, from: data)
+        #expect(decoded.sitting == sitting)
+        #expect(decoded.sitting?.count(for: surah.id) == 1)
+    }
+
     @Test("Fresh state enables wake panel by default and aligns reminder times with moments")
     func freshDefaults() {
         let state = AppState()

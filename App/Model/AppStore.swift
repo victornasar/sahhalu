@@ -11,6 +11,7 @@ final class AppStore {
     enum MainPage: Equatable {
         case today
         case list
+        case stats
         case settings
     }
 
@@ -20,8 +21,8 @@ final class AppStore {
     private(set) var saveError: String?
     /// Which page the main notebook window is showing.
     var activePage: MainPage = .today
-    /// What has been said in the current sitting. Held in memory; a new moment or day starts fresh.
-    private(set) var sitting = SittingProgress(key: "")
+    /// What has been said in the current sitting. Saved with the notebook, so a relaunch or new build resumes it.
+    var sitting: SittingProgress { state.sitting ?? SittingProgress(key: "") }
 
     @ObservationIgnored private let persistence: JSONStateStore
     @ObservationIgnored private let reminders: ReminderScheduler
@@ -105,16 +106,45 @@ final class AppStore {
         !duaMadeToday && state.dua.isReturningAfterGap(on: .now, calendar: calendar)
     }
 
-    /// The moment in effect now, and the sitting progress that belongs to it.
-    private func currentSitting(at now: Date = .now) -> (moment: DayMoment, progress: SittingProgress) {
-        let moment = DaySchedule.moment(
-            at: now,
-            morningStart: state.reminders.morningStart,
-            eveningStart: state.reminders.eveningStart,
-            bedtime: state.reminders.bedtime,
+    /// Today's computed salat times when a location is configured, or nil when using manual moment times.
+    func todayPrayerSchedule(at now: Date = .now) -> PrayerSchedule? {
+        guard let location = state.reminders.location else { return nil }
+        return PrayerTimeCalculator.calculate(
+            for: now,
+            coordinate: location,
+            method: state.reminders.calculationMethod,
             calendar: calendar
         )
-        let key = SittingProgress.key(at: now, moment: moment, calendar: calendar)
+    }
+
+    /// The moment in effect now, and the sitting progress that belongs to it.
+    private func currentSitting(at now: Date = .now) -> (moment: DayMoment, progress: SittingProgress) {
+        let moment: DayMoment
+        let morningStartMinutes: Int
+        if let schedule = todayPrayerSchedule(at: now) {
+            moment = DaySchedule.moment(
+                at: now,
+                prayerSchedule: schedule,
+                bedtime: state.reminders.bedtime,
+                calendar: calendar
+            )
+            morningStartMinutes = schedule.fajr.hour * 60 + schedule.fajr.minute
+        } else {
+            moment = DaySchedule.moment(
+                at: now,
+                morningStart: state.reminders.morningStart,
+                eveningStart: state.reminders.eveningStart,
+                bedtime: state.reminders.bedtime,
+                calendar: calendar
+            )
+            morningStartMinutes = state.reminders.morningStart.hour * 60 + state.reminders.morningStart.minute
+        }
+        let key = SittingProgress.key(
+            at: now,
+            moment: moment,
+            morningStartMinutes: morningStartMinutes,
+            calendar: calendar
+        )
         let progress = sitting.key == key ? sitting : SittingProgress(key: key)
         return (moment, progress)
     }
@@ -144,7 +174,7 @@ final class AppStore {
         )
         var progress = current.progress
         progress.focus(on: nextID)
-        sitting = progress
+        mutate { $0.sitting = progress }
     }
 
     /// Counts a saying of the dua on Today. Returns true when this saying finishes the dua,
@@ -153,29 +183,44 @@ final class AppStore {
     func makeDua(at moment: Date = .now) -> Bool {
         guard let target = todayPlan.dua else { return false }
         var progress = currentSitting(at: moment).progress
-        let finishes = progress.press(target)
-        sitting = progress
-        if finishes {
-            mutate { $0.recordDuaMade(duaID: target.id, at: moment) }
+        let finishes = progress.press(target, at: moment)
+        mutate { state in
+            state.sitting = progress
+            if finishes {
+                state.recordDuaMade(duaID: target.id, at: moment)
+            }
         }
         return finishes
+    }
+
+    func continueWithDhikr() {
+        var progress = currentSitting().progress
+        progress.continuedWithDhikr = true
+        mutate { $0.sitting = progress }
+    }
+
+    func translationVisible(for duaID: UUID, defaultVisible: Bool) -> Bool {
+        state.translationVisibilityOverrides[duaID] ?? defaultVisible
+    }
+
+    func setTranslationVisible(_ visible: Bool, for duaID: UUID) {
+        mutate { $0.translationVisibilityOverrides[duaID] = visible }
     }
 
     /// Takes back the last saying. A finished dua is un-recorded; a saying in progress just steps back.
     func undoDuaToday() {
         var current = currentSitting()
         guard let press = current.progress.undoLastPress() else {
-            // Nothing in this session to undo (for example after a restart): take back the last record for today.
+            // Nothing in this sitting to undo (for example after a sitting was reset): take back the last record for today.
             mutate { $0.dua.undoLast(on: .now, calendar: calendar) }
             return
         }
-        sitting = current.progress
-        if press.completedDua {
-            mutate { state in
-                state.dua.undoLast(on: .now, calendar: calendar)
-                if let index = state.duaItems.firstIndex(where: { $0.id == press.duaID }) {
-                    state.duaItems[index].lastMadeAt = press.previousLastMadeAt
-                }
+        mutate { state in
+            state.sitting = current.progress
+            guard press.completedDua else { return }
+            state.dua.undoLast(on: .now, calendar: calendar)
+            if let index = state.duaItems.firstIndex(where: { $0.id == press.duaID }) {
+                state.duaItems[index].lastMadeAt = press.previousLastMadeAt
             }
         }
     }
@@ -190,6 +235,14 @@ final class AppStore {
 
     func setBedtime(_ time: TimeOfDay) {
         mutate { $0.reminders.bedtime = DaySchedule.clampedBedtime(time) }
+    }
+
+    func setLocation(_ location: LocationCoordinate?) {
+        mutate { $0.reminders.location = location }
+    }
+
+    func setCalculationMethod(_ method: PrayerCalculationMethod) {
+        mutate { $0.reminders.calculationMethod = method }
     }
 
     func openSettingsPage() {

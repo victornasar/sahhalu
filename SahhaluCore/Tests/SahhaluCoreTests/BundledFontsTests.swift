@@ -26,6 +26,11 @@ struct BundledFontsTests {
 
     @Test("Noto Naskh Arabic covers every Arabic character in the starter duas")
     func notoCoversStarterDuas() {
+        // Register explicitly so this test does not depend on another test running first.
+        let url = Self.repoRoot.appending(path: "App/Resources/NotoNaskhArabic.ttf")
+        var error: Unmanaged<CFError>?
+        _ = CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error)
+
         for dua in StarterDuas.initial() {
             #expect(BundledFonts.covers(dua.arabic, fontName: BundledFonts.arabicFamily), "missing glyph in \(dua.title)")
         }
