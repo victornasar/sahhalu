@@ -1,5 +1,14 @@
 import Foundation
 
+/// User-selected appearance override for Sahhalu.
+public enum AppAppearance: String, Codable, CaseIterable, Equatable, Sendable {
+    case system = "System"
+    case light = "Light"
+    case dark = "Dark"
+
+    public var label: String { rawValue }
+}
+
 /// Everything Sahhalu saves.
 public struct AppState: Codable, Equatable, Sendable {
     public var dua: DuaLog
@@ -7,10 +16,14 @@ public struct AppState: Codable, Equatable, Sendable {
     public var reminders: ReminderSettings
     /// When true, gently shows the dua panel when the Mac wakes or unlocks (subject to cooldown).
     public var showPanelOnWake: Bool
+    /// User-selected appearance (System, Light, or Dark).
+    public var appearance: AppAppearance
     /// Which starter set this notebook has received. Nil means saved before versioning (set 1 only).
     public var starterVersion: Int?
     /// The current sitting's progress, so a relaunch or new build resumes where you left off.
     public var sitting: SittingProgress?
+    /// Today's Istighfar routine progress. Keyed by calendar day, so it starts fresh each new day.
+    public var routineSitting: SittingProgress?
     /// Per-dua translation visibility overrides (toggled with T on long duas).
     public var translationVisibilityOverrides: [UUID: Bool]
 
@@ -19,15 +32,19 @@ public struct AppState: Codable, Equatable, Sendable {
         duaItems: [DuaItem] = StarterDuas.initial(),
         reminders: ReminderSettings = ReminderSettings(),
         showPanelOnWake: Bool = true,
+        appearance: AppAppearance = .system,
         starterVersion: Int? = StarterDuas.currentVersion,
-        translationVisibilityOverrides: [UUID: Bool] = [:]
+        translationVisibilityOverrides: [UUID: Bool] = [:],
+        routineSitting: SittingProgress? = nil
     ) {
         self.dua = dua
         self.duaItems = duaItems
         self.reminders = reminders
         self.showPanelOnWake = showPanelOnWake
+        self.appearance = appearance
         self.starterVersion = starterVersion
         self.translationVisibilityOverrides = translationVisibilityOverrides
+        self.routineSitting = routineSitting
     }
 
     public init(from decoder: Decoder) throws {
@@ -36,8 +53,10 @@ public struct AppState: Codable, Equatable, Sendable {
         duaItems = try container.decode([DuaItem].self, forKey: .duaItems)
         reminders = try container.decode(ReminderSettings.self, forKey: .reminders)
         showPanelOnWake = try container.decodeIfPresent(Bool.self, forKey: .showPanelOnWake) ?? false
+        appearance = try container.decodeIfPresent(AppAppearance.self, forKey: .appearance) ?? .system
         starterVersion = try container.decodeIfPresent(Int.self, forKey: .starterVersion)
         sitting = try container.decodeIfPresent(SittingProgress.self, forKey: .sitting)
+        routineSitting = try container.decodeIfPresent(SittingProgress.self, forKey: .routineSitting)
         translationVisibilityOverrides = try container.decodeIfPresent([UUID: Bool].self, forKey: .translationVisibilityOverrides) ?? [:]
     }
 

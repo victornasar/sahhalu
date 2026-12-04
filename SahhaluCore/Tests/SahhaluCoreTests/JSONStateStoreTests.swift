@@ -48,4 +48,25 @@ struct JSONStateStoreTests {
             try JSONStateStore(url: url).load()
         }
     }
+
+    @Test("Appearance defaults to system, round-trips through JSON, and decodes from legacy state")
+    func appearancePersistence() throws {
+        let url = tempURL()
+        let store = JSONStateStore(url: url)
+
+        var state = AppState()
+        #expect(state.appearance == .system)
+
+        state.appearance = .dark
+        try store.save(state)
+        let loaded = try store.load()
+        #expect(loaded.appearance == .dark)
+
+        // Legacy state without the `appearance` key decodes as `.system`.
+        var raw = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [String: Any]
+        raw.removeValue(forKey: "appearance")
+        try JSONSerialization.data(withJSONObject: raw).write(to: url)
+        let legacy = try store.load()
+        #expect(legacy.appearance == .system)
+    }
 }

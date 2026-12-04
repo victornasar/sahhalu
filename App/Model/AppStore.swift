@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import SahhaluCore
 import ServiceManagement
+import SwiftUI
 
 /// The single source of truth for Sahhalu. Every change saves immediately and updates reminders.
 @MainActor
@@ -13,6 +14,8 @@ final class AppStore {
         case list
         case stats
         case settings
+        case guide
+        case routine
     }
 
     static let shared = AppStore()
@@ -56,6 +59,7 @@ final class AppStore {
     // MARK: - Lifecycle
 
     func start() {
+        applyAppearance()
         reminders.registerCategories()
         if !FileManager.default.fileExists(atPath: persistence.url.path) {
             try? persistence.save(state)
@@ -199,6 +203,54 @@ final class AppStore {
         mutate { $0.sitting = progress }
     }
 
+    // MARK: - Istighfar routine
+
+    /// The routine's progress for the calendar day `now` falls on. A new day starts with none.
+    private func routineProgress(at now: Date = .now) -> SittingProgress {
+        let key = SittingProgress.key(at: now, moment: .routine, calendar: calendar)
+        guard let saved = state.routineSitting, saved.key == key else { return SittingProgress(key: key) }
+        return saved
+    }
+
+    /// The routine's next dua, in notebook order, and how far through it today is.
+    var routinePlan: RoutinePlan {
+        RoutinePlanner.plan(items: state.duaItems, progress: routineProgress())
+    }
+
+    var canUndoRoutine: Bool {
+        !routineProgress().presses.isEmpty
+    }
+
+    /// Finishes the routine's next dua when `duaID` is that dua. Counts as a dua made, like Today.
+    @discardableResult
+    func makeRoutineDua(_ duaID: UUID, at moment: Date = .now) -> Bool {
+        var progress = routineProgress(at: moment)
+        guard let target = RoutinePlanner.plan(items: state.duaItems, progress: progress).dua,
+              target.id == duaID else { return false }
+        let finishes = progress.press(target, at: moment)
+        mutate { state in
+            state.routineSitting = progress
+            if finishes {
+                state.recordDuaMade(duaID: target.id, at: moment)
+            }
+        }
+        return finishes
+    }
+
+    /// Takes back the routine's last finished dua, or the last saying of it.
+    func undoRoutinePress() {
+        var progress = routineProgress()
+        guard let press = progress.undoLastPress() else { return }
+        mutate { state in
+            state.routineSitting = progress
+            guard press.completedDua else { return }
+            state.dua.undoLast(on: .now, calendar: calendar)
+            if let index = state.duaItems.firstIndex(where: { $0.id == press.duaID }) {
+                state.duaItems[index].lastMadeAt = press.previousLastMadeAt
+            }
+        }
+    }
+
     func translationVisible(for duaID: UUID, defaultVisible: Bool) -> Bool {
         state.translationVisibilityOverrides[duaID] ?? defaultVisible
     }
@@ -252,6 +304,25 @@ final class AppStore {
 
     func setShowPanelOnWake(_ isEnabled: Bool) {
         mutate { $0.showPanelOnWake = isEnabled }
+    }
+
+    func setAppearance(_ appearance: AppAppearance) {
+        mutate { $0.appearance = appearance }
+        applyAppearance()
+    }
+
+    func applyAppearance() {
+        let target: NSAppearance? = switch state.appearance {
+        case .system: nil
+        case .light: NSAppearance(named: .aqua)
+        case .dark: NSAppearance(named: .darkAqua)
+        }
+        NSApp.appearance = target
+        for window in NSApp.windows {
+            window.appearance = target
+            window.invalidateShadow()
+            window.contentView?.needsDisplay = true
+        }
     }
 
     var launchAtLogin: Bool {

@@ -1,7 +1,7 @@
 import Carbon
 import Foundation
 
-/// Registers a global hotkey (`⌃⌥Space`) using Carbon's `RegisterEventHotKey`.
+/// Registers a global hotkey (`⇧⌥Space`) using Carbon's `RegisterEventHotKey`.
 /// Unlike `NSEvent.addGlobalMonitorForEvents`, Carbon hotkeys require no Accessibility permissions.
 @MainActor
 final class GlobalHotKey {
@@ -36,7 +36,7 @@ final class GlobalHotKey {
         guard status == noErr else { return }
 
         let hotKeyID = EventHotKeyID(signature: 0x5348484C, id: 1) // 'SHHL'
-        let modifiers = UInt32(controlKey | optionKey)
+        let modifiers = UInt32(shiftKey | optionKey)
         RegisterEventHotKey(
             UInt32(kVK_Space),
             modifiers,

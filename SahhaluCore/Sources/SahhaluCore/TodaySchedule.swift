@@ -9,6 +9,8 @@ public enum DayMoment: String, Codable, CaseIterable, Equatable, Sendable {
     case beforeSleep = "Before sleep"
     /// Not a time of day. These duas stay in My duas and never appear on Today by the clock.
     case doneForToday = "Done for today"
+    /// The personal Istighfar and dua routine. It has its own page, not a place on Today's clock.
+    case routine = "Istighfar routine"
 
     public var label: String { rawValue }
 }
@@ -101,11 +103,16 @@ public enum DaySchedule {
         item.scheduleMoment == DayMoment.doneForToday.rawValue
     }
 
+    /// Whether a dua belongs to the Istighfar routine page, so it never appears on Today.
+    public static func isRoutine(_ item: DuaItem) -> Bool {
+        item.scheduleMoment == DayMoment.routine.rawValue
+    }
+
     /// The clock moments where a dua appears. An explicit moment wins; otherwise its type decides.
     /// A dua with neither (a personal dua with no type) shows Throughout the day.
     public static func moments(for item: DuaItem) -> [DayMoment] {
         if let raw = item.scheduleMoment, let explicit = DayMoment(rawValue: raw) {
-            return explicit == .doneForToday ? [] : [explicit]
+            return explicit == .doneForToday || explicit == .routine ? [] : [explicit]
         }
         switch item.category {
         case .morning: return [.morning]
@@ -119,12 +126,13 @@ public enum DaySchedule {
 
     /// The all-day dhikr that Today falls back to once a sitting is finished.
     public static func isAllDayDhikr(_ item: DuaItem) -> Bool {
-        item.category == .dhikr && !isDoneForToday(item)
+        item.category == .dhikr && !isDoneForToday(item) && !isRoutine(item)
     }
 
     /// The single group a dua sits under in My duas: its first clock moment, or Done for today.
     public static func groupMoment(for item: DuaItem) -> DayMoment {
         if isDoneForToday(item) { return .doneForToday }
+        if isRoutine(item) { return .routine }
         return moments(for: item).first ?? .doneForToday
     }
 }
@@ -323,5 +331,41 @@ public enum TodayPlanner {
         }
         let dhikr = items.filter(DaySchedule.isAllDayDhikr)
         return (DuaRotation.ordered(dhikr), true)
+    }
+}
+
+/// Where the Istighfar routine stands: the dua to say next, in list order, and how far through it the day is.
+public struct RoutinePlan: Equatable, Sendable {
+    /// The next dua to say, or nil once the routine is finished (or has no duas yet).
+    public let dua: DuaItem?
+    /// Where `dua` sits in the routine, counting from 1. Nil when there is no current dua.
+    public let position: Int?
+    /// How many duas the routine holds.
+    public let total: Int
+    /// How many duas in the routine have been completed today.
+    public let completedCount: Int
+    /// True once every dua in the routine is finished.
+    public let isComplete: Bool
+}
+
+public enum RoutinePlanner {
+    /// The routine's duas, in the order they appear in the notebook.
+    public static func members(of items: [DuaItem]) -> [DuaItem] {
+        items.filter(DaySchedule.isRoutine)
+    }
+
+    /// The routine plan for one day's progress. Progress is held per calendar day, so each new day starts again.
+    public static func plan(items: [DuaItem], progress: SittingProgress) -> RoutinePlan {
+        let members = members(of: items)
+        let remaining = members.filter { !progress.completedIDs.contains($0.id) }
+        let completed = members.count - remaining.count
+        let current = remaining.first
+        return RoutinePlan(
+            dua: current,
+            position: current == nil ? nil : completed + 1,
+            total: members.count,
+            completedCount: completed,
+            isComplete: !members.isEmpty && remaining.isEmpty
+        )
     }
 }
