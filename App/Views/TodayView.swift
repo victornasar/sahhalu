@@ -356,11 +356,15 @@ struct TodayView: View {
 
     private func triggerMakeDua(_ plan: TodayPlan) {
         let now = Date.now
-        // Debounce only enough to ignore a double Enter, not enough to feel sticky.
-        guard !isAcknowledging,
-              now.timeIntervalSince(lastAdvanceCompletedAt) > 0.15,
-              plan.dua != nil else { return }
+        guard plan.dua != nil else { return }
         let willFinish = plan.sayingsSoFar + 1 >= max(plan.repeatCount, 1)
+
+        // Mid-sayings (1 of 3 → 2 of 3): never debounce — Enter must always count.
+        // After a dua fully finishes: tiny bounce guard so a held Enter doesn't eat the next dua.
+        // The Fajr ring (isAcknowledging) is visual only and must not block input.
+        if willFinish, now.timeIntervalSince(lastAdvanceCompletedAt) < 0.08 {
+            return
+        }
 
         advanceTask?.cancel()
         partIndex = 0
@@ -368,6 +372,7 @@ struct TodayView: View {
         store.makeDua(at: now)
 
         if willFinish {
+            lastAdvanceCompletedAt = now
             isAcknowledging = true
             advanceTask = Task { @MainActor in
                 do {
@@ -376,10 +381,7 @@ struct TodayView: View {
                     return
                 }
                 isAcknowledging = false
-                lastAdvanceCompletedAt = .now
             }
-        } else {
-            lastAdvanceCompletedAt = now
         }
     }
 
