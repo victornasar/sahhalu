@@ -6,13 +6,11 @@ import SwiftUI
 struct TodayView: View {
     @Environment(AppStore.self) private var store
 
-    /// Held briefly after a dua finishes so the ring fills Fajr before advancing.
-    @State private var justCompletedPlan: TodayPlan?
-    @State private var justCompletedAt: Date?
+    /// Fajr ring acknowledgment only — the centerpiece always follows the live plan.
+    @State private var isAcknowledging = false
+    @State private var partIndex: Int = 0
     @State private var lastAdvanceCompletedAt: Date = .distantPast
     @State private var advanceTask: Task<Void, Never>?
-    /// Current part index when a long dua is split into parts at `\n` boundaries.
-    @State private var partIndex: Int = 0
 
     var body: some View {
         Group {
@@ -81,9 +79,8 @@ struct TodayView: View {
         }
     }
 
-    private func todayContent(_ livePlan: TodayPlan) -> some View {
-        let plan = justCompletedPlan ?? livePlan
-        let isCompleteScreen = plan.isSetComplete && !plan.continuedWithDhikr && justCompletedAt == nil
+    private func todayContent(_ plan: TodayPlan) -> some View {
+        let isCompleteScreen = plan.isSetComplete && !plan.continuedWithDhikr
         let displayedDua = plan.dua
         let fit = displayedDua.map { DuaFitting.fit(for: $0) }
         let totalParts = max(fit?.parts.count ?? 1, 1)
@@ -122,20 +119,21 @@ struct TodayView: View {
             .padding(.bottom, 10)
             .layoutPriority(1)
 
-            // Centerpiece: fills remaining height, vertically centred, clipped so it never pushes the bottom bar.
+            // Centerpiece follows the live plan immediately — never freeze a finished dua on screen.
             Group {
                 if isCompleteScreen {
                     completeBlock(plan)
                 } else if let dua = displayedDua, let fit {
                     DuaBody(dua: dua, fit: fit, partIndex: activePartIndex)
                         .id("\(dua.id)-\(activePartIndex)")
-                        .transition(.opacity)
                 } else {
                     emptyBlock
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             .clipped()
+            .animation(nil, value: displayedDua?.id)
+            .animation(nil, value: activePartIndex)
 
             // Bottom bar (action row + divider + footer): fixed height + layoutPriority(1), always visible.
             VStack(alignment: .leading, spacing: 0) {
@@ -297,11 +295,9 @@ struct TodayView: View {
                 tooltip: "Next dua · →",
                 accessibilityLabel: "Next dua"
             ) {
-                clearCompletionBanner()
-                withAnimation(SahhaluTheme.settle) {
-                    partIndex = 0
-                    store.advanceDua()
-                }
+                clearAcknowledgement()
+                partIndex = 0
+                store.advanceDua()
             }
             .keyboardShortcut(.rightArrow, modifiers: [])
         }
@@ -320,18 +316,15 @@ struct TodayView: View {
     }
 
     private func makeDuaButton(_ plan: TodayPlan, isLastPart: Bool) -> some View {
-        let isCompleting = justCompletedAt != nil
         let displayedRepeatCount = max(plan.repeatCount, 1)
-        let displayedSayings = isCompleting ? displayedRepeatCount : plan.sayingsSoFar
+        let displayedSayings = plan.sayingsSoFar
 
         return HStack(spacing: 12) {
-            DoneButton(title: isLastPart ? "Done" : "Next part", isCompleting: isCompleting) {
+            DoneButton(title: isLastPart ? "Done" : "Next part", isCompleting: isAcknowledging) {
                 if isLastPart {
                     triggerMakeDua(plan)
                 } else {
-                    withAnimation(SahhaluTheme.settle) {
-                        partIndex += 1
-                    }
+                    partIndex += 1
                 }
             }
 
@@ -363,53 +356,45 @@ struct TodayView: View {
 
     private func triggerMakeDua(_ plan: TodayPlan) {
         let now = Date.now
-        // Ignore rapid re-triggers during the completion beat or right as the next dua fades in.
-        guard justCompletedAt == nil,
-              now.timeIntervalSince(lastAdvanceCompletedAt) > 0.3,
+        // Debounce only enough to ignore a double Enter, not enough to feel sticky.
+        guard !isAcknowledging,
+              now.timeIntervalSince(lastAdvanceCompletedAt) > 0.15,
               plan.dua != nil else { return }
         let willFinish = plan.sayingsSoFar + 1 >= max(plan.repeatCount, 1)
 
+        advanceTask?.cancel()
+        partIndex = 0
+        // Advance the live plan immediately so Enter never resurfaces a finished dua.
+        store.makeDua(at: now)
+
         if willFinish {
-            advanceTask?.cancel()
-            withAnimation(.easeInOut(duration: 0.3)) {
-                justCompletedPlan = plan
-                justCompletedAt = now
-                partIndex = 0
-                store.makeDua(at: now)
-            }
+            isAcknowledging = true
             advanceTask = Task { @MainActor in
-                try? await Task.sleep(for: .milliseconds(600))
-                guard !Task.isCancelled else { return }
-                withAnimation(SahhaluTheme.settle) {
-                    justCompletedPlan = nil
-                    justCompletedAt = nil
-                    lastAdvanceCompletedAt = .now
+                do {
+                    try await Task.sleep(for: .milliseconds(380))
+                } catch {
+                    return
                 }
+                isAcknowledging = false
+                lastAdvanceCompletedAt = .now
             }
         } else {
-            withAnimation(SahhaluTheme.settle) {
-                partIndex = 0
-                store.makeDua(at: now)
-            }
+            lastAdvanceCompletedAt = now
         }
     }
 
     private func undoJustCompleted() {
         advanceTask?.cancel()
         advanceTask = nil
-        withAnimation(SahhaluTheme.settle) {
-            store.undoDuaToday()
-            justCompletedPlan = nil
-            justCompletedAt = nil
-            partIndex = 0
-        }
+        isAcknowledging = false
+        partIndex = 0
+        store.undoDuaToday()
     }
 
-    private func clearCompletionBanner() {
+    private func clearAcknowledgement() {
         advanceTask?.cancel()
         advanceTask = nil
-        justCompletedPlan = nil
-        justCompletedAt = nil
+        isAcknowledging = false
     }
 
     private func headerTitle(
@@ -452,4 +437,3 @@ private struct MainWindowConfigurator: NSViewRepresentable {
 
     func updateNSView(_ nsView: NSView, context: Context) {}
 }
-

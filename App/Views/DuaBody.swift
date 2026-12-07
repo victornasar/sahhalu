@@ -274,6 +274,14 @@ struct ArabicParagraphView: NSViewRepresentable {
     let fontSize: CGFloat
     let justified: Bool
 
+    final class Coordinator {
+        var lastText: String?
+        var lastFontSize: CGFloat?
+        var lastJustified: Bool?
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
     func makeNSView(context: Context) -> NSTextView {
         let view = NSTextView()
         view.isEditable = false
@@ -288,6 +296,14 @@ struct ArabicParagraphView: NSViewRepresentable {
     }
 
     func updateNSView(_ textView: NSTextView, context: Context) {
+        // Replacing an identical attributed string flashes the text back to the first line.
+        let coordinator = context.coordinator
+        if coordinator.lastText == text,
+           coordinator.lastFontSize == fontSize,
+           coordinator.lastJustified == justified {
+            return
+        }
+
         let font = NSFont(name: BundledFonts.arabicFamily, size: fontSize) ?? NSFont.systemFont(ofSize: fontSize)
         let style = NSMutableParagraphStyle()
         style.alignment = justified ? .justified : .right
@@ -322,5 +338,8 @@ struct ArabicParagraphView: NSViewRepresentable {
         }
 
         textView.textStorage?.setAttributedString(attributed)
+        coordinator.lastText = text
+        coordinator.lastFontSize = fontSize
+        coordinator.lastJustified = justified
     }
 }

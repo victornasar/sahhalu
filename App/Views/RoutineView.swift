@@ -8,22 +8,20 @@ struct RoutineView: View {
 
     var onBack: () -> Void
 
-    /// Held briefly after a dua is finished so the header and the ring stay in step before the next dua appears.
-    @State private var frozenPlan: RoutinePlan?
-    @State private var frozenDua: DuaItem?
+    @State private var isAcknowledging = false
     @State private var partIndex = 0
     @State private var advanceTask: Task<Void, Never>?
 
     var body: some View {
         TimelineView(.everyMinute) { _ in
-            routineContent(frozenPlan ?? store.routinePlan)
+            routineContent(store.routinePlan)
         }
         .padding(36)
     }
 
     private func routineContent(_ plan: RoutinePlan) -> some View {
-        let showsComplete = plan.isComplete && frozenDua == nil
-        let shown = frozenDua ?? plan.dua
+        let showsComplete = plan.isComplete
+        let shown = plan.dua
         let fit = shown.map { DuaFitting.fit(for: $0) }
         let totalParts = max(fit?.parts.count ?? 1, 1)
         let activePart = min(partIndex, totalParts - 1)
@@ -43,24 +41,23 @@ struct RoutineView: View {
                 } else if let dua = shown, let fit {
                     DuaBody(dua: dua, fit: fit, partIndex: activePart)
                         .id("\(dua.id)-\(activePart)")
-                        .transition(.opacity)
                 } else {
                     emptyBlock
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             .clipped()
+            .animation(nil, value: shown?.id)
+            .animation(nil, value: activePart)
 
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 14) {
                     if let dua = shown, !showsComplete {
-                        DoneButton(title: isLastPart ? "Done" : "Next part", isCompleting: frozenDua != nil) {
+                        DoneButton(title: isLastPart ? "Done" : "Next part", isCompleting: isAcknowledging) {
                             if isLastPart {
-                                finish(dua, plan: plan)
+                                finish(dua)
                             } else {
-                                withAnimation(SahhaluTheme.settle) {
-                                    partIndex += 1
-                                }
+                                partIndex += 1
                             }
                         }
                     }
@@ -178,34 +175,28 @@ struct RoutineView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func finish(_ dua: DuaItem, plan: RoutinePlan) {
-        // Ignore a repeat press during the completion beat.
-        guard frozenDua == nil else { return }
+    private func finish(_ dua: DuaItem) {
+        guard !isAcknowledging else { return }
         advanceTask?.cancel()
-        withAnimation(.easeInOut(duration: 0.3)) {
-            frozenPlan = plan
-            frozenDua = dua
-            partIndex = 0
-        }
+        partIndex = 0
+        // Advance immediately — do not keep the finished dua on screen.
         store.makeRoutineDua(dua.id, at: .now)
+        isAcknowledging = true
         advanceTask = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(600))
-            guard !Task.isCancelled else { return }
-            withAnimation(SahhaluTheme.settle) {
-                frozenPlan = nil
-                frozenDua = nil
+            do {
+                try await Task.sleep(for: .milliseconds(380))
+            } catch {
+                return
             }
+            isAcknowledging = false
         }
     }
 
     private func undo() {
         advanceTask?.cancel()
         advanceTask = nil
-        withAnimation(SahhaluTheme.settle) {
-            frozenPlan = nil
-            frozenDua = nil
-            partIndex = 0
-            store.undoRoutinePress()
-        }
+        isAcknowledging = false
+        partIndex = 0
+        store.undoRoutinePress()
     }
 }
