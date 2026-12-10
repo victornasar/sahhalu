@@ -120,20 +120,28 @@ struct TodayView: View {
             .layoutPriority(1)
 
             // Centerpiece follows the live plan immediately — never freeze a finished dua on screen.
-            Group {
+            // The swap is visual only: state has already advanced, and a new Enter interrupts the fade.
+            // Repeated sayings keep the same key, so 1 of 3 → 2 of 3 never fades.
+            ZStack {
                 if isCompleteScreen {
                     completeBlock(plan)
+                        .transition(SahhaluTheme.duaSwap)
                 } else if let dua = displayedDua, let fit {
                     DuaBody(dua: dua, fit: fit, partIndex: activePartIndex)
                         .id("\(dua.id)-\(activePartIndex)")
+                        .transition(SahhaluTheme.duaSwap)
                 } else {
                     emptyBlock
+                        .transition(SahhaluTheme.duaSwap)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             .clipped()
-            .animation(nil, value: displayedDua?.id)
-            .animation(nil, value: activePartIndex)
+            .animation(SahhaluTheme.settle, value: centerpieceKey(
+                isCompleteScreen: isCompleteScreen,
+                duaID: displayedDua?.id,
+                part: activePartIndex
+            ))
 
             // Bottom bar (action row + divider + footer): fixed height + layoutPriority(1), always visible.
             VStack(alignment: .leading, spacing: 0) {
@@ -316,7 +324,7 @@ struct TodayView: View {
     }
 
     private func makeDuaButton(_ plan: TodayPlan, isLastPart: Bool) -> some View {
-        let displayedRepeatCount = max(plan.repeatCount, 1)
+        let pressesToFinish = max(plan.pressesToFinish, 1)
         let displayedSayings = plan.sayingsSoFar
 
         return HStack(spacing: 12) {
@@ -328,8 +336,13 @@ struct TodayView: View {
                 }
             }
 
-            if displayedRepeatCount > 1 {
-                repeatIndicator(sayings: displayedSayings, total: displayedRepeatCount)
+            if pressesToFinish > 1 {
+                repeatIndicator(sayings: displayedSayings, total: pressesToFinish)
+            } else if plan.repeatCount > 1 {
+                // Long counts are said, not tapped: show the number as guidance, one Done finishes it.
+                Text("Say it \(plan.repeatCount) times")
+                    .font(.footnote)
+                    .foregroundStyle(SahhaluTheme.graphite)
             }
         }
     }
@@ -354,10 +367,17 @@ struct TodayView: View {
         }
     }
 
+    /// What the centerpiece is showing; a change here (new dua, new part, set complete) fades the swap.
+    private func centerpieceKey(isCompleteScreen: Bool, duaID: UUID?, part: Int) -> String {
+        if isCompleteScreen { return "complete" }
+        guard let duaID else { return "empty" }
+        return "\(duaID)-\(part)"
+    }
+
     private func triggerMakeDua(_ plan: TodayPlan) {
         let now = Date.now
         guard plan.dua != nil else { return }
-        let willFinish = plan.sayingsSoFar + 1 >= max(plan.repeatCount, 1)
+        let willFinish = plan.sayingsSoFar + 1 >= max(plan.pressesToFinish, 1)
 
         // Mid-sayings (1 of 3 → 2 of 3): never debounce — Enter must always count.
         // After a dua fully finishes: tiny bounce guard so a held Enter doesn't eat the next dua.

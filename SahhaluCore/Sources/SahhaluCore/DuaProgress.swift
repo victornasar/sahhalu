@@ -85,6 +85,28 @@ public struct DuaItem: Codable, Identifiable, Equatable, Sendable {
         self.lastMadeAt = lastMadeAt
     }
 
+    /// The highest count Sahhalu taps out one press at a time. Above it, the count is something you say
+    /// (on fingers or beads) and one Done finishes the dua.
+    public static let tallyLimit = 10
+
+    /// Presses of Done needed to finish this dua: each saying up to `tallyLimit`, otherwise one.
+    public var pressesToFinish: Int {
+        let count = max(repeatCount, 1)
+        return count > Self.tallyLimit ? 1 : count
+    }
+
+    /// True when the count is shown as guidance ("Say it 70 times") rather than counted by press.
+    public var countIsGuidance: Bool {
+        repeatCount > Self.tallyLimit
+    }
+
+    /// The note to show under the dua, or empty when it only repeats the virtue line.
+    public var displayNote: String {
+        let trimmedNote = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedVirtue = virtue.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmedNote == trimmedVirtue ? "" : note
+    }
+
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(UUID.self, forKey: .id)

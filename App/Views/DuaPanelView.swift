@@ -204,8 +204,8 @@ struct DuaPanelView: View {
 
     private var panelMadeLabel: String {
         let plan = store.todayPlan
-        if plan.repeatCount > 1 && plan.sayingsSoFar > 0 {
-            return "Made dua · \(plan.sayingsSoFar) of \(plan.repeatCount)"
+        if plan.pressesToFinish > 1 && plan.sayingsSoFar > 0 {
+            return "Made dua · \(plan.sayingsSoFar) of \(plan.pressesToFinish)"
         }
         return store.duaMadeToday ? "Made dua today" : "Made dua"
     }

@@ -15,7 +15,7 @@ enum DuaFitting {
             arabic: arabic,
             translation: dua.text,
             virtueLine: virtueLine,
-            note: dua.note,
+            note: dua.displayNote,
             verseNumbers: dua.verseNumbers,
             availableWidth: width,
             availableHeight: height
@@ -67,8 +67,8 @@ struct DuaBody: View {
                             .lineSpacing(4.5)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    if !dua.note.isEmpty {
-                        Text(dua.note)
+                    if !dua.displayNote.isEmpty {
+                        Text(dua.displayNote)
                             .font(.caption)
                             .foregroundStyle(SahhaluTheme.graphite.opacity(0.75))
                             .lineSpacing(3)
@@ -111,8 +111,8 @@ struct DuaBody: View {
                     .foregroundStyle(SahhaluTheme.graphite)
             }
 
-            if !swapsInPlace && showingMeaning && !dua.note.isEmpty {
-                Text(dua.note)
+            if !swapsInPlace && showingMeaning && !dua.displayNote.isEmpty {
+                Text(dua.displayNote)
                     .font(.caption)
                     .foregroundStyle(SahhaluTheme.graphite.opacity(0.65))
                     .lineSpacing(3)

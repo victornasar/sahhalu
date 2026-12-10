@@ -87,7 +87,15 @@ struct CompletionHoldTests {
             !source.contains("beat.beginFinish"),
             "Holding the finished dua after Enter resurfaces it"
         )
-        #expect(source.contains(".animation(nil, value: displayedDua?.id)"))
+        #expect(
+            source.contains(".transition(SahhaluTheme.duaSwap)"),
+            "Finishing a dua fades into the next one"
+        )
+        #expect(source.contains(".animation(SahhaluTheme.settle, value: centerpieceKey("))
+        #expect(
+            !source.contains(".animation(nil, value: displayedDua?.id)"),
+            "Animation must not be suppressed on the dua swap"
+        )
     }
 
     @Test("Routine advances immediately and never freezes a finished dua")
@@ -97,7 +105,17 @@ struct CompletionHoldTests {
         #expect(!source.contains("frozenDua"))
         #expect(!source.contains("frozenPlan"))
         #expect(!source.contains("beat.beginFinish"))
-        #expect(source.contains(".animation(nil, value: shown?.id)"))
+        #expect(source.contains(".transition(SahhaluTheme.duaSwap)"))
+        #expect(!source.contains(".animation(nil, value: shown?.id)"))
+    }
+
+    @Test("The dua swap is a calm opacity fade inside the 300–450ms motion range")
+    func duaSwapIsCalmFade() throws {
+        let source = try Self.source("App/Views/Theme.swift")
+        #expect(source.contains("static var duaSwap: AnyTransition"))
+        #expect(source.contains("insertion: .opacity.animation(.easeInOut(duration: 0.28).delay(0.10))"))
+        #expect(source.contains("removal: .opacity.animation(.easeOut(duration: 0.16))"))
+        #expect(!source.contains(".spring"), "Motion is never bouncy")
     }
 
     @Test("ArabicParagraphView skips identical redraws that flash back to the first line")

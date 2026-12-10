@@ -33,22 +33,28 @@ struct RoutineView: View {
             progressRow(plan: plan, showsComplete: showsComplete, totalParts: totalParts, activePart: activePart)
                 .padding(.bottom, 10)
 
-            Group {
+            ZStack {
                 if plan.total == 0 {
                     emptyBlock
+                        .transition(SahhaluTheme.duaSwap)
                 } else if showsComplete {
                     completeBlock
+                        .transition(SahhaluTheme.duaSwap)
                 } else if let dua = shown, let fit {
                     DuaBody(dua: dua, fit: fit, partIndex: activePart)
                         .id("\(dua.id)-\(activePart)")
+                        .transition(SahhaluTheme.duaSwap)
                 } else {
                     emptyBlock
+                        .transition(SahhaluTheme.duaSwap)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             .clipped()
-            .animation(nil, value: shown?.id)
-            .animation(nil, value: activePart)
+            .animation(
+                SahhaluTheme.settle,
+                value: showsComplete ? "complete" : shown.map { "\($0.id)-\(activePart)" } ?? "empty"
+            )
 
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 14) {

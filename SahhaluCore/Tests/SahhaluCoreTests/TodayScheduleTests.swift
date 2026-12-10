@@ -160,6 +160,54 @@ struct TodayScheduleTests {
         #expect(TodayPlanner.plan(items: [surah, other], moment: .morning, sitting: sitting).dua?.id == other.id)
     }
 
+    @Test("Counts above the tally limit finish with one press; counts up to it are tapped out")
+    func longCountsFinishInOnePress() {
+        let astaghfirullah = Self.dua("astaghfirullah", category: .morning, repeatCount: 70)
+        let tahlil = Self.dua("tahlil", category: .morning, repeatCount: 100)
+        let salawat = Self.dua("salawat", category: .morning, repeatCount: DuaItem.tallyLimit)
+
+        #expect(astaghfirullah.pressesToFinish == 1)
+        #expect(astaghfirullah.countIsGuidance)
+        #expect(tahlil.pressesToFinish == 1)
+        #expect(salawat.pressesToFinish == DuaItem.tallyLimit)
+        #expect(!salawat.countIsGuidance)
+        #expect(Self.dua("once", repeatCount: 0).pressesToFinish == 1)
+
+        var sitting = SittingProgress(key: "day|Morning")
+        let plan = TodayPlanner.plan(items: [astaghfirullah, salawat], moment: .morning, sitting: sitting)
+        #expect(plan.repeatCount == 70)
+        #expect(plan.pressesToFinish == 1)
+
+        #expect(sitting.press(astaghfirullah) == true)
+        #expect(sitting.completedIDs.contains(astaghfirullah.id))
+
+        for _ in 1..<DuaItem.tallyLimit {
+            #expect(sitting.press(salawat) == false)
+        }
+        #expect(sitting.press(salawat) == true)
+    }
+
+    @Test("A long-count dua left part-way under the old counter finishes on the next press")
+    func partWayLongCountFinishesNext() throws {
+        let astaghfirullah = Self.dua("astaghfirullah", category: .morning, repeatCount: 70)
+        // Sayings saved while the dua was still tapped out one at a time.
+        var oldCounter = astaghfirullah
+        oldCounter.repeatCount = 5
+        var sitting = SittingProgress(key: "day|Morning")
+        for _ in 0..<3 { sitting.press(oldCounter) }
+        #expect(sitting.count(for: astaghfirullah.id) == 3)
+        #expect(sitting.press(astaghfirullah) == true)
+        #expect(sitting.count(for: astaghfirullah.id) == 0)
+    }
+
+    @Test("A note that only repeats the virtue is not shown twice")
+    func duplicateNoteIsHidden() {
+        let same = DuaItem(text: "t", virtue: "Seventy times a day.", note: " Seventy times a day.", createdAt: Self.at(0, 0))
+        let different = DuaItem(text: "t", virtue: "A reward.", note: "Say it after Fajr.", createdAt: Self.at(0, 0))
+        #expect(same.displayNote.isEmpty)
+        #expect(different.displayNote == "Say it after Fajr.")
+    }
+
     @Test("Undo steps back one saying and restores the finished dua")
     func undoStepsBack() {
         let surah = Self.dua("ikhlas", category: .morning, repeatCount: 2)

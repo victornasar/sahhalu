@@ -16,6 +16,15 @@ enum SahhaluTheme {
     /// Slow, soft motion (380ms). Never bouncy.
     static let settle = Animation.easeInOut(duration: 0.38)
 
+    /// Dua → next dua: the finished one lifts off quickly, then the next settles in (≈380ms total).
+    /// Opacity only — no slide — so it reads as ink, and stays calm under Reduce Motion.
+    static var duaSwap: AnyTransition {
+        .asymmetric(
+            insertion: .opacity.animation(.easeInOut(duration: 0.28).delay(0.10)),
+            removal: .opacity.animation(.easeOut(duration: 0.16))
+        )
+    }
+
     /// Noto Naskh Arabic (SIL OFL) for Arabic dua text. Bundled and registered at launch.
     static func arabicFont(size: CGFloat) -> Font {
         .custom(BundledFonts.arabicFamily, size: size)

@@ -213,7 +213,7 @@ public struct SittingProgress: Codable, Equatable, Sendable {
     @discardableResult
     public mutating func press(_ dua: DuaItem, at moment: Date = .now) -> Bool {
         let previous = count(for: dua.id)
-        let finishes = previous + 1 >= max(dua.repeatCount, 1)
+        let finishes = previous + 1 >= dua.pressesToFinish
         if finishes {
             counts[dua.id] = nil
             completedIDs.insert(dua.id)
@@ -261,9 +261,12 @@ public struct TodayPlan: Equatable, Sendable {
     public let sittingTotal: Int?
     /// How many duas in this moment have been completed so far.
     public let completedCount: Int
-    /// Sayings so far for the current dua, out of `repeatCount`.
+    /// Presses so far for the current dua, out of `pressesToFinish`.
     public let sayingsSoFar: Int
+    /// How many times the dua is traditionally said (shown as guidance when above the tally limit).
     public let repeatCount: Int
+    /// Presses of Done needed to finish the current dua.
+    public let pressesToFinish: Int
     /// True when every dua in this moment has been completed.
     public let isSetComplete: Bool
     /// When the set finished, if known.
@@ -297,6 +300,7 @@ public enum TodayPlanner {
             completedCount: done,
             sayingsSoFar: current.map { sitting.count(for: $0.id) } ?? 0,
             repeatCount: max(current?.repeatCount ?? 1, 1),
+            pressesToFinish: current?.pressesToFinish ?? 1,
             isSetComplete: isSetComplete,
             completedAt: sitting.completedAt,
             continuedWithDhikr: sitting.continuedWithDhikr
